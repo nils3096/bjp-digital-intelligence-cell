@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>State Political Desk — Architecture</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #eef1f4;
+        color: #1d2636;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .sub {
+        margin: 0 0 20px;
+        font-size: 13px;
+        color: #5c6778;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 140px 1fr 140px;
+        max-width: 960px;
+        margin: 0 auto;
+        background: #fff;
+        border: 2px solid #2a3544;
+      }
+      .side {
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.35;
+      }
+      .side.left {
+        background: #e2e8ef;
+        border-right: 2px solid #2a3544;
+      }
+      .side.right {
+        background: #dceaf5;
+        border-left: 2px solid #2a3544;
+      }
+      .side h2 {
+        margin: 0 0 8px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #3d4f63;
+      }
+      .box {
+        padding: 10px 6px;
+        border: 1px solid #9aa8b8;
+        background: #fff;
+      }
+      .core {
+        display: flex;
+        flex-direction: column;
+      }
+      .layer {
+        padding: 14px 16px;
+        border-bottom: 2px solid #2a3544;
+      }
+      .layer h2 {
+        margin: 0 0 12px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-align: center;
+      }
+      .layer.a {
+        background: #fce8cc;
+      }
+      .layer.a h2 {
+        color: #9a4a00;
+      }
+      .layer.b {
+        background: #fef3c7;
+      }
+      .layer.b h2 {
+        color: #7a5c00;
+      }
+      .layer.c {
+        background: #d8f0e3;
+        border-bottom: 0;
+      }
+      .layer.c h2 {
+        color: #1f6b4a;
+      }
+      .items {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .item {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 10px 14px;
+        border: 1px solid #b8c4d0;
+        background: #fff;
+        min-width: 120px;
+        text-align: center;
+      }
+      .item.live {
+        border: 2px solid #2d8f5f;
+        background: #f0fdf6;
+      }
+      .bar {
+        background: #1c3d6e;
+        color: #fff;
+        padding: 10px 16px;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-bottom: 2px solid #2a3544;
+      }
+      .note {
+        max-width: 960px;
+        margin: 14px auto 0;
+        font-size: 12px;
+        color: #5c6778;
+        line-height: 1.5;
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>State Political Desk — Architecture (simple view)</h1>
+    <p class="sub">Green border = built in pilot today. Everything else = planned backend.</p>
+
+    <div class="board">
+      <aside class="side left">
+        <h2>Platform</h2>
+        <div class="box live">Web app + 3 languages</div>
+        <div class="box">Login (SSO)</div>
+        <div class="box">Roles &amp; permissions</div>
+        <div class="box">Audit log</div>
+        <div class="box">White-label theme</div>
+      </aside>
+
+      <div class="core">
+        <section class="layer a">
+          <h2>What users see</h2>
+          <div class="items">
+            <div class="item live">Morning brief &amp; charts</div>
+            <div class="item live">Breaking news</div>
+            <div class="item live">Desk assistant</div>
+            <div class="item">Email updates (opt-in)</div>
+          </div>
+        </section>
+
+        <div class="bar">APIs &amp; integrations</div>
+
+        <section class="layer b">
+          <h2>What the desk does</h2>
+          <div class="items">
+            <div class="item live">Trends &amp; sentiment</div>
+            <div class="item live">Archive &amp; sources</div>
+            <div class="item live">Drafts &amp; approval</div>
+            <div class="item">Watch list</div>
+          </div>
+        </section>
+
+        <div class="bar">Ingest &amp; search</div>
+
+        <section class="layer c">
+          <h2>Where data comes from</h2>
+          <div class="items">
+            <div class="item">Public websites</div>
+            <div class="item">Social (allowlist)</div>
+            <div class="item">Hashtags → topics</div>
+            <div class="item">OpenAI / Azure (server)</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side right">
+        <h2>Intelligence</h2>
+        <div class="box live">Q&amp;A on evidence</div>
+        <div class="box live">Smart suggestions</div>
+        <div class="box">Claim checking</div>
+        <div class="box">Draft help</div>
+        <div class="box">No auto-post</div>
+      </aside>
+    </div>
+
+    <p class="note">
+      <strong>PDF:</strong> Open this file in Chrome → Print → Save as PDF (landscape).
+      Auto-generated PDFs from HTML often come out blank; use the browser print route.
+    </p>
+  </body>
+</html>
