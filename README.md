@@ -46,7 +46,33 @@ git commit -m "Describe your change"
 git push
 ```
 
+## Host on Netlify (recommended — full features + AI)
+
+[`netlify.toml`](netlify.toml) builds the app and runs **Netlify Functions** for the same APIs as `npm run dev`:
+
+- `/feeds/gnews` — Google News RSS cache  
+- `/desk/openai/*` — OpenAI proxy (API key on server only)  
+- `/desk/article-frame` & `/desk/resolve-gnews` — article reader  
+
+### One-time setup
+
+1. Sign in at [netlify.com](https://www.netlify.com) → **Add new site** → **Import an existing project** → GitHub → **`bjp-digital-intelligence-cell`**.
+2. Netlify should read **Build command** `npm run build` and **Publish** `dist` from `netlify.toml` automatically.
+3. **Site configuration → Environment variables** (for production):
+   - `OPENAI_API_KEY` — your OpenAI secret (**Functions** scope; do not use `VITE_OPENAI_API_KEY` in production).
+4. Deploy. Open the `*.netlify.app` URL (site root — no `/repo-name/` prefix).
+
+`VITE_DESK_OPENAI_PROXY=1` is set in `netlify.toml` for builds so stance, assistant, and translate use the proxy.
+
+### Manual deploy (drag-and-drop)
+
+```bash
+npm run build
+```
+
+Upload the **`dist`** folder only — **without** functions you get static UI only. For AI/feeds, use **Git deploy** above.
+
 ## Notes
 
 - Do not commit `.env` (API keys). It is listed in `.gitignore`.
-- Live news and AI proxies used in `npm run dev` are **not** available on static GitHub Pages unless you add separate serverless functions.
+- **GitHub Pages** is static-only (feeds use a fragile CORS fallback; no OpenAI proxy). Use **Netlify** for parity with local dev.

@@ -1,0 +1,39 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Enables production AI via /desk/openai (key must be OPENAI_API_KEY in Netlify UI).
+  VITE_DESK_OPENAI_PROXY = "1"
+
+[[headers]]
+  for = "/desk/intro-frames-1080/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/desk/openai/*"
+  to = "/.netlify/functions/openai-proxy/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/feeds/gnews"
+  to = "/.netlify/functions/gnews-feed"
+  status = 200
+
+[[redirects]]
+  from = "/desk/article-frame"
+  to = "/.netlify/functions/article-frame"
+  status = 200
+
+[[redirects]]
+  from = "/desk/resolve-gnews"
+  to = "/.netlify/functions/resolve-gnews"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
