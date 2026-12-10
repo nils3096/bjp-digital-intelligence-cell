@@ -4,7 +4,7 @@ export function LotusMark() {
   return (
     <img
       className="desk-lotus-mark-img"
-      src="/desk/lotus-mark.png?v=glow"
+      src={`${import.meta.env.BASE_URL}desk/lotus-mark.png?v=glow`}
       alt=""
       draggable={false}
     />

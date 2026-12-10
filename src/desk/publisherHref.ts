@@ -1,3 +1,5 @@
+import { siteUrl } from "./siteUrl";
+
 const RESOLVED = "dic-gnews-resolved-v1";
 
 function readCache(href: string): string | null {
@@ -29,7 +31,7 @@ export async function resolvePublisherHref(href: string): Promise<string> {
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/desk/resolve-gnews?${new URLSearchParams({ url: href })}`);
+    const res = await fetch(siteUrl(`desk/resolve-gnews?${new URLSearchParams({ url: href })}`));
     if (!res.ok) return href;
     const data = (await res.json()) as { href?: string | null };
     const next = data.href && !isGoogleNewsRssArticle(data.href) ? data.href : href;

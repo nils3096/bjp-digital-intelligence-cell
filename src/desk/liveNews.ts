@@ -1,4 +1,5 @@
 import type { DeskLocale } from "./i18n/types";
+import { siteUrl } from "./siteUrl";
 import { LIVE_NEWS_CACHE_TTL_MS } from "./scalePolicy";
 import { headlineLocaleRank, translateHeadlines } from "./newsLocalize";
 import {
@@ -224,16 +225,39 @@ function feedUrl(feed: FeedSpec): string {
     gl: feed.gl,
     ceid: feed.ceid,
   });
-  return `/feeds/gnews?${params.toString()}`;
+  return siteUrl(`feeds/gnews?${params.toString()}`);
 }
 
-async function fetchXml(url: string): Promise<string> {
+function googleNewsRssUrl(feed: FeedSpec): string {
+  const params = new URLSearchParams({
+    q: feed.q,
+    hl: feed.hl,
+    gl: feed.gl,
+    ceid: feed.ceid,
+  });
+  return `https://news.google.com/rss/search?${params.toString()}`;
+}
+
+/** Static hosts (GitHub Pages) have no Vite RSS proxy — fall back to a public CORS relay. */
+async function fetchFeedXml(feed: FeedSpec): Promise<string> {
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), 12_000);
+  const signal = ctrl.signal;
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    if (!res.ok) throw new Error(`feed ${res.status}`);
-    return await res.text();
+    try {
+      const proxied = await fetch(feedUrl(feed), { signal });
+      if (proxied.ok) return await proxied.text();
+    } catch {
+      /* dev/preview middleware missing on static deploy */
+    }
+    if (import.meta.env.PROD) {
+      const upstream = googleNewsRssUrl(feed);
+      const cors = `https://api.allorigins.win/raw?url=${encodeURIComponent(upstream)}`;
+      const res = await fetch(cors, { signal });
+      if (!res.ok) throw new Error(`feed ${res.status}`);
+      return await res.text();
+    }
+    throw new Error("feed unavailable");
   } finally {
     window.clearTimeout(timer);
   }
@@ -342,7 +366,7 @@ export function writeLiveNewsCache(locale: DeskLocale, data: LiveNewsBundle) {
 
 function collectItems(locale: DeskLocale): Promise<RawItem[]> {
   const feeds = locale === "en" ? feedsFor("en") : [...feedsFor(locale), ...feedsFor("en")];
-  return Promise.allSettled(feeds.map((feed) => fetchXml(feedUrl(feed)))).then((xmls) => {
+  return Promise.allSettled(feeds.map((feed) => fetchFeedXml(feed))).then((xmls) => {
     const items: RawItem[] = [];
     for (const result of xmls) {
       if (result.status !== "fulfilled") continue;

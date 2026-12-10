@@ -247,7 +247,7 @@ export function DeskAssistantDock() {
         hidden={open}
         onClick={() => setOpen(true)}
       >
-        <img src="/desk/party-lotus.png" alt="" width={52} height={52} />
+        <img src={`${import.meta.env.BASE_URL}desk/party-lotus.png`} alt="" width={52} height={52} />
       </button>
       {open && (
         <button type="button" className="desk-assist-backdrop" aria-label={bundle.close} onClick={dismiss} />

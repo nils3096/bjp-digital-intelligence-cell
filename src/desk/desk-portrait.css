@@ -40,7 +40,7 @@ body:has(.desk-theme-portrait) {
 
 .desk-field-lotus {
   position: absolute;
-  background: url("/desk/lotus-mark.png") center / contain no-repeat;
+  background: var(--desk-lotus-mark-url) center / contain no-repeat;
   filter: brightness(1.5) saturate(0.5) contrast(1);
 }
 
@@ -72,7 +72,7 @@ body:has(.desk-theme-portrait) {
   width: min(36vmin, 340px);
   height: min(36vmin, 340px);
   transform: translateX(-50%);
-  background: url("/desk/lotus-mark.png") center / contain no-repeat;
+  background: var(--desk-lotus-mark-url) center / contain no-repeat;
   filter: brightness(1.15) saturate(0.45) contrast(1);
   opacity: 0.05;
   z-index: -1;

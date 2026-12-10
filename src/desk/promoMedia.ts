@@ -1,4 +1,5 @@
 import type { DeskBundle } from "./i18n";
+import { deskAsset } from "./siteUrl";
 import type { DeskLocale } from "./i18n/types";
 
 export type HeroSlide = {
@@ -42,35 +43,35 @@ export type LivePromo = {
 
 const HERO_SLIDES_EN: HeroSlide[] = [
   {
-    src: "/desk/years-of-transformation-wide.jpg",
+    src: deskAsset("years-of-transformation-wide.jpg"),
     alt: "12 years of transformation",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: "/desk/nda-footprints-wide.jpg",
+    src: deskAsset("nda-footprints-wide.jpg"),
     alt: "Our footprints · NDA in 22 states",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: "/desk/atal-tribute-wide.jpg",
+    src: deskAsset("atal-tribute-wide.jpg"),
     alt: "Tribute to Atal Bihari Vajpayee",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: "/desk/rise-of-bjp-infographic.jpg",
+    src: deskAsset("rise-of-bjp-infographic.jpg"),
     alt: "The rise of the BJP — Lok Sabha seat distribution since independence",
     graphic: true,
     fit: "contain",
     frame: "standard",
   },
   {
-    src: "/desk/modi-shah-vision-poster.jpg",
+    src: deskAsset("modi-shah-vision-poster.jpg"),
     alt: "Vote for India, vote for Modi — Vision of Modi with Brand India, Rainbow of India, and 8 Point Development Model",
     graphic: true,
     fit: "contain",
@@ -80,7 +81,7 @@ const HERO_SLIDES_EN: HeroSlide[] = [
 
 const HERO_SLIDES_HI: HeroSlide[] = [
   {
-    src: "/desk/years-of-transformation-wide.jpg",
+    src: deskAsset("years-of-transformation-wide.jpg"),
     alt: "१२ वर्षों का परिवर्तन",
     graphic: true,
     fit: "contain",
@@ -88,28 +89,28 @@ const HERO_SLIDES_HI: HeroSlide[] = [
     caption: "गुणोत्तर विकास · शासन और जनकल्याण",
   },
   {
-    src: "/desk/nda-footprints-wide.jpg",
+    src: deskAsset("nda-footprints-wide.jpg"),
     alt: "एनडीए · २२ राज्यों में उपस्थिति",
     graphic: true,
     frame: "wide",
     caption: "राष्ट्रव्यापी जनसंपर्क और संगठन",
   },
   {
-    src: "/desk/atal-tribute-wide.jpg",
+    src: deskAsset("atal-tribute-wide.jpg"),
     alt: "अटल बिहारी वाजपयी — श्रद्धांजलि",
     graphic: true,
     frame: "wide",
     caption: "हर कार्यकर्ता के प्रेरणास्रोत, देश के प्रिय नेता",
   },
   {
-    src: "/desk/rise-of-bjp-infographic.jpg",
+    src: deskAsset("rise-of-bjp-infographic.jpg"),
     alt: "भाजप का उदय — स्वतंत्रता के बाद लोकसभा सीट वितरण",
     graphic: true,
     fit: "contain",
     frame: "standard",
   },
   {
-    src: "/desk/modi-shah-vision-poster.jpg",
+    src: deskAsset("modi-shah-vision-poster.jpg"),
     alt: "भारत के लिए वोट, मोदी के लिए वोट — मोदी की दृष्टि, ब्रांड इंडिया और विकास मॉडल",
     graphic: true,
     fit: "contain",
@@ -119,7 +120,7 @@ const HERO_SLIDES_HI: HeroSlide[] = [
 
 const HERO_SLIDES_MR: HeroSlide[] = [
   {
-    src: "/desk/years-of-transformation-wide.jpg",
+    src: deskAsset("years-of-transformation-wide.jpg"),
     alt: "१२ वर्षांचे परिवर्तन",
     graphic: true,
     fit: "contain",
@@ -127,28 +128,28 @@ const HERO_SLIDES_MR: HeroSlide[] = [
     caption: "गुणोत्तर विकास · शासन आणि जनकल्याण",
   },
   {
-    src: "/desk/nda-footprints-wide.jpg",
+    src: deskAsset("nda-footprints-wide.jpg"),
     alt: "एनडीए · २२ राज्यांमध्ये उपस्थिती",
     graphic: true,
     frame: "wide",
     caption: "राष्ट्रव्यापी जनसंपर्क आणि संघटना",
   },
   {
-    src: "/desk/atal-tribute-wide.jpg",
+    src: deskAsset("atal-tribute-wide.jpg"),
     alt: "अटल बिहारी वाजपेयी — श्रद्धांजली",
     graphic: true,
     frame: "wide",
     caption: "प्रत्येक कार्यकर्त्याचा प्रेरणास्रोत, देशाचे प्रिय नेते",
   },
   {
-    src: "/desk/rise-of-bjp-infographic.jpg",
+    src: deskAsset("rise-of-bjp-infographic.jpg"),
     alt: "भाजपचा उदय — स्वातंत्र्यानंतर लोकसभा जागा वितरण",
     graphic: true,
     fit: "contain",
     frame: "standard",
   },
   {
-    src: "/desk/modi-shah-vision-poster.jpg",
+    src: deskAsset("modi-shah-vision-poster.jpg"),
     alt: "भारतासाठी मत, मोदींसाठी मत — मोदींची दृष्टी, ब्रँड इंडिया आणि विकास मॉडेल",
     graphic: true,
     fit: "contain",
@@ -165,12 +166,12 @@ export function heroSlidesFor(locale: DeskLocale): HeroSlide[] {
 }
 
 const STORY_IMAGES = [
-  "/desk/highway-interchange.jpg",
-  "/desk/years-of-transformation.jpg",
-  "/desk/nda-footprints.jpg",
-  "/desk/atal-tribute.jpg",
-  "/desk/years-of-transformation-wide.jpg",
-  "/desk/highway-interchange.jpg",
+  deskAsset("highway-interchange.jpg"),
+  deskAsset("years-of-transformation.jpg"),
+  deskAsset("nda-footprints.jpg"),
+  deskAsset("atal-tribute.jpg"),
+  deskAsset("years-of-transformation-wide.jpg"),
+  deskAsset("highway-interchange.jpg"),
 ] as const;
 
 export function getPromoCopy(bundle: DeskBundle, live?: LivePromo | null) {

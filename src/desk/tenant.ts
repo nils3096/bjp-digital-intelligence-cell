@@ -1,3 +1,5 @@
+import { deskAsset } from "./siteUrl";
+
 export const TENANT = {
   stateName: { en: "Maharashtra", hi: "महाराष्ट्र", mr: "महाराष्ट्र" },
   hostParty: { en: "BJP", hi: "भाजपा", mr: "भाजप" },
@@ -11,7 +13,7 @@ export const TENANT = {
     hi: "भाजपा",
     mr: "भाजप",
   },
-  brandMarkSrc: "/desk/party-lotus.png?v=bare",
+  brandMarkSrc: deskAsset("party-lotus.png?v=bare"),
   parties: {
     en: ["BJP", "Congress", "NCP"] as const,
     hi: ["भाजपा", "कांग्रेस", "एनसीपी"] as const,

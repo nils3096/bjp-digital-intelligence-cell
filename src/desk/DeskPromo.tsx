@@ -281,7 +281,7 @@ function DeskGuestLanding() {
               <img
                 ref={portraitRef}
                 className={`desk-guest-card-portrait${portraitReady ? " is-ready" : ""}`}
-                src="/desk/guest-card-modi-lotus.png?v=cutout"
+                src={`${import.meta.env.BASE_URL}desk/guest-card-modi-lotus.png?v=cutout`}
                 alt=""
                 loading="eager"
                 fetchPriority="high"

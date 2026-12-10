@@ -1,6 +1,8 @@
+import { siteUrl } from "./siteUrl";
+
 /** Same-origin proxy in dev/preview (`vite.config.ts` → `/desk/openai`). Avoids browser CORS blocks. */
 export function openAiChatUrl(): string {
-  return "/desk/openai/v1/chat/completions";
+  return siteUrl("desk/openai/v1/chat/completions");
 }
 
 export function openAiRequestHeaders(): Record<string, string> {

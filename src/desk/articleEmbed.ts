@@ -1,7 +1,9 @@
+import { siteUrl } from "./siteUrl";
+
 /** Same-origin frame URL — Vite middleware fetches the publisher HTML server-side. */
 export function deskArticleFrameUrl(publisherHref: string): string {
   const params = new URLSearchParams({ url: publisherHref, format: "reader" });
-  return `/desk/article-frame?${params.toString()}`;
+  return siteUrl(`desk/article-frame?${params.toString()}`);
 }
 
 export function publisherBlocksIframe(hostname: string): boolean {
