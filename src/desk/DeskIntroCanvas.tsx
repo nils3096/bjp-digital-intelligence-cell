@@ -8,7 +8,12 @@ import {
 import { useFrameIntroWelcome } from "./deskPortraitMotion";
 
 const AUTO_PLAY_MS = 4_000;
-const COMPLETE_HOLD_MS = 280;
+const COMPLETE_HOLD_MS = 320;
+/** Do not dismiss intro until the playhead can reach the last frame (slow CDN). */
+const INTRO_MAX_WAIT_MS = 14_000;
+/** Bake this many frames before starting the playhead (parallel workers). */
+const INTRO_PREROLL_FRAMES = 48;
+const INTRO_BAKE_WORKERS = 6;
 /** ~40% smaller lotus vs full-bleed (centered draw + canvas elliptical feather). */
 /** Display scale (0.6175 × 0.9 — extra 10% headroom against edge crop). */
 const INTRO_CONTENT_SCALE = 0.55575;
@@ -44,11 +49,21 @@ function applyCanvasSize(canvas: HTMLCanvasElement, vp: ViewportBuf): void {
   canvas.style.height = "100%";
 }
 
-function frameIndexForElapsed(elapsedMs: number): number {
+function maxBakedIndex(bitmaps: (ImageBitmap | undefined)[]): number {
+  for (let i = INTRO_FRAME_COUNT - 1; i >= 0; i -= 1) {
+    if (bitmaps[i]) return i;
+  }
+  return -1;
+}
+
+function frameIndexForElapsed(elapsedMs: number, maxBaked: number): number {
   if (elapsedMs <= 0) return 0;
-  if (elapsedMs >= AUTO_PLAY_MS) return INTRO_FRAME_COUNT - 1;
-  const t = elapsedMs / AUTO_PLAY_MS;
-  return Math.min(INTRO_FRAME_COUNT - 1, Math.floor(t * INTRO_FRAME_COUNT));
+  const capped = Math.max(0, maxBaked);
+  if (elapsedMs >= AUTO_PLAY_MS) {
+    return Math.min(INTRO_FRAME_COUNT - 1, capped);
+  }
+  const ideal = Math.floor((elapsedMs / AUTO_PLAY_MS) * INTRO_FRAME_COUNT);
+  return Math.min(ideal, capped, INTRO_FRAME_COUNT - 1);
 }
 
 function contentBakeSize(bufW: number, bufH: number): { bakeW: number; bakeH: number } {
@@ -104,11 +119,53 @@ function applyIntroSoftMask(
   ctx.globalCompositeOperation = "source-over";
 }
 
+const introJpegCache = new Map<number, Blob>();
+
+async function fetchIntroJpeg(frameNumber: number): Promise<Blob> {
+  const hit = introJpegCache.get(frameNumber);
+  if (hit) return hit;
+  const res = await fetch(introFrameUrl(frameNumber));
+  if (!res.ok) throw new Error(`intro frame ${frameNumber}`);
+  const blob = await res.blob();
+  introJpegCache.set(frameNumber, blob);
+  return blob;
+}
+
+function prefetchIntroJpegs(from: number, to: number): void {
+  for (let n = from; n <= to; n += 1) {
+    void fetchIntroJpeg(n).catch(() => undefined);
+  }
+}
+
+async function bakeRangeParallel(
+  bitmaps: (ImageBitmap | undefined)[],
+  start: number,
+  endInclusive: number,
+  bakeW: number,
+  bakeH: number,
+  cancelled: () => boolean,
+): Promise<void> {
+  let next = start;
+  const take = (): number => {
+    if (next > endInclusive) return -1;
+    const i = next;
+    next += 1;
+    return i;
+  };
+  const workers = Array.from({ length: INTRO_BAKE_WORKERS }, async () => {
+    while (!cancelled()) {
+      const i = take();
+      if (i < 0) return;
+      if (bitmaps[i]) continue;
+      bitmaps[i] = await bakeFrameIndex(i, bakeW, bakeH);
+    }
+  });
+  await Promise.all(workers);
+}
+
 async function bakeFrameIndex(index: number, bufW: number, bufH: number): Promise<ImageBitmap> {
   const n = index + 1;
-  const res = await fetch(introFrameUrl(n));
-  if (!res.ok) throw new Error(`intro frame ${n}`);
-  const blob = await res.blob();
+  const blob = await fetchIntroJpeg(n);
 
   const decoded = await createImageBitmap(blob);
   const iw = decoded.width;
@@ -211,41 +268,18 @@ function useIntroCanvas(
       drawIntroFrame(ctx, bmp, vp.bufW, vp.bufH);
     };
 
-    const runPlayheadBaker = () => {
-      void (async () => {
-        while (!cancelled) {
-          const playIdx = startedAt ? frameIndexForElapsed(performance.now() - startedAt) : 0;
-          let target = -1;
-          for (let i = playIdx; i <= Math.min(playIdx + 24, INTRO_FRAME_COUNT - 1); i += 1) {
-            if (!bitmaps[i]) {
-              target = i;
-              break;
-            }
-          }
-          if (target < 0) {
-            for (let i = 1; i < INTRO_FRAME_COUNT; i += 1) {
-              if (!bitmaps[i]) {
-                target = i;
-                break;
-              }
-            }
-          }
-          if (target < 0) return;
-          bitmaps[target] = await bakeFrameIndex(target, bakeW, bakeH);
-          if (startedAt) {
-            drawIdx(frameIndexForElapsed(performance.now() - startedAt));
-          }
-        }
-      })();
-    };
-
     const tick = () => {
       if (cancelled || !startedAt) return;
       const elapsed = performance.now() - startedAt;
-      drawIdx(frameIndexForElapsed(elapsed));
+      const baked = maxBakedIndex(bitmaps);
+      drawIdx(frameIndexForElapsed(elapsed, baked));
 
-      if (elapsed >= AUTO_PLAY_MS) {
-        drawIdx(INTRO_FRAME_COUNT - 1);
+      const playheadDone = elapsed >= AUTO_PLAY_MS;
+      const lastFrameReady = baked >= INTRO_FRAME_COUNT - 1;
+      const timedOut = elapsed >= INTRO_MAX_WAIT_MS;
+
+      if ((playheadDone && lastFrameReady) || timedOut) {
+        drawIdx(Math.min(baked, INTRO_FRAME_COUNT - 1));
         if (!completeAt) completeAt = performance.now();
         if (!completedRef.current && performance.now() - completeAt >= COMPLETE_HOLD_MS) {
           completedRef.current = true;
@@ -258,22 +292,40 @@ function useIntroCanvas(
     };
 
     const boot = async () => {
-      try {
-        resize();
+      resize();
+      prefetchIntroJpegs(1, 60);
 
-        bitmaps[0] = await bakeFrameIndex(0, bakeW, bakeH);
-        if (cancelled) return;
+      for (let attempt = 0; attempt < 4 && !cancelled; attempt += 1) {
+        try {
+          bitmaps[0] = await bakeFrameIndex(0, bakeW, bakeH);
+          if (cancelled) return;
+          drawIdx(0);
 
-        drawIdx(0);
-        startedAt = performance.now();
-        onPlaybackStart(startedAt);
-        raf = requestAnimationFrame(tick);
-        runPlayheadBaker();
-      } catch {
-        if (!completedRef.current) {
-          completedRef.current = true;
-          onCompleteRef.current();
+          const prerollEnd = Math.min(INTRO_PREROLL_FRAMES - 1, INTRO_FRAME_COUNT - 1);
+          await bakeRangeParallel(bitmaps, 1, prerollEnd, bakeW, bakeH, () => cancelled);
+          if (cancelled) return;
+
+          prefetchIntroJpegs(prerollEnd + 2, INTRO_FRAME_COUNT);
+
+          startedAt = performance.now();
+          onPlaybackStart(startedAt);
+          raf = requestAnimationFrame(tick);
+          void bakeRangeParallel(
+            bitmaps,
+            prerollEnd + 1,
+            INTRO_FRAME_COUNT - 1,
+            bakeW,
+            bakeH,
+            () => cancelled,
+          );
+          return;
+        } catch {
+          await new Promise((r) => window.setTimeout(r, 400 * (attempt + 1)));
         }
+      }
+      if (!completedRef.current && !cancelled) {
+        completedRef.current = true;
+        onCompleteRef.current();
       }
     };
 
@@ -309,7 +361,7 @@ export function DeskIntroCanvas({ screenTitle, welcomeText, onComplete }: DeskIn
   useIntroCanvas(canvasRef, onComplete, onPlaybackStart, reduceMotion);
 
   useEffect(() => {
-    void fetch(introFrameUrl(1));
+    prefetchIntroJpegs(1, 24);
   }, []);
 
   return (

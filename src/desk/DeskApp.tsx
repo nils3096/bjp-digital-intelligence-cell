@@ -85,7 +85,7 @@ function DeskShell() {
           <div className="desk-field-lotus desk-field-lotus--c" />
         </div>
       )}
-      <DeskTopbar />
+      {!(pg === 0 && introCover) && <DeskTopbar />}
       <DeskEffects />
       {pg === 0 && (
         <DeskHero introDone={!introCover} onIntroDone={() => setIntroCover(false)} />

@@ -102,6 +102,12 @@ body:has(.desk-theme-portrait) {
 
 body:has(.desk-theme-portrait.is-intro) {
   overflow: hidden;
+  background: var(--portal-navy, #071e4a);
+}
+
+.desk-theme-portrait.is-intro .desk-topbar,
+.desk-theme-portrait.is-intro .desk-guest-landing-pin {
+  display: none !important;
 }
 
 body:has(.desk-theme-portrait.is-guest-landing) {
