@@ -1,12 +1,14 @@
 import type { Handler } from "@netlify/functions";
-import { toNetlifyResponse } from "../../server/deskHttp";
+import { materializeDeskHttpResponse, toNetlifyResponse } from "../../server/deskHttp";
 import { proxyOpenAI } from "../../server/openaiProxy";
 
 const FN_PREFIX = "/.netlify/functions/openai-proxy";
+const REDIRECT_PREFIX = "/desk/openai";
 
 function upstreamPath(eventPath: string): string {
   let p = eventPath;
   if (p.startsWith(FN_PREFIX)) p = p.slice(FN_PREFIX.length);
+  else if (p.startsWith(REDIRECT_PREFIX)) p = p.slice(REDIRECT_PREFIX.length);
   if (!p) p = "/";
   if (!p.startsWith("/")) p = `/${p}`;
   return p;
@@ -31,5 +33,5 @@ export const handler: Handler = async (event) => {
     apiKey: key,
     trustClientKey: false,
   });
-  return toNetlifyResponse(result);
+  return toNetlifyResponse(await materializeDeskHttpResponse(result));
 };
