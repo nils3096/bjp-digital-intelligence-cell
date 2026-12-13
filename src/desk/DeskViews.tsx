@@ -574,33 +574,6 @@ function ArchiveView() {
   );
 }
 
-function PeopleView() {
-  const { ci, bundle } = useDesk();
-  const v = bundle.view;
-  const { hist } = useDeskCanSee();
-  if (!hist) return <Note>{v.peopleNoCase}</Note>;
-  const c = bundle.cases[ci]!;
-  return (
-    <>
-      <h2 className="desk-view-title">{bundle.view.workspaceTiles.topVoices}</h2>
-      <CaseTabs />
-      <div className="desk-cards">
-        {c.people.map(([n, r, d, srcIdx]) => (
-          <Box key={n}>
-            <div className="desk-k">
-              {v.peopleFromArchive} {c.date}
-            </div>
-            <h2>{n}</h2>
-            <small>{r}</small>
-            <p>{d}</p>
-            <SrcLink caseIndex={ci} sourceIndex={srcIdx} />
-          </Box>
-        ))}
-      </div>
-    </>
-  );
-}
-
 function WatchView() {
   const { records, g, topicIndex, stale, bundle, digit, pct } = useDesk();
   const v = bundle.view;

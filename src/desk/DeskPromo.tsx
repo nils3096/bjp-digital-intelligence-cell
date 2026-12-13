@@ -12,7 +12,6 @@ import {
   heroSlidesFor,
   storyDetail,
   type BreakingItem,
-  type HeroSlide,
 } from "./promoMedia";
 import { useDesk } from "./deskStore";
 import type { DeskBundle } from "./i18n";
