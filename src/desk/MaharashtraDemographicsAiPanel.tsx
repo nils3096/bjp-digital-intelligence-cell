@@ -72,7 +72,7 @@ export function MaharashtraDemographicsAiPanel({
       return;
     }
     if (!ready) {
-      setError(unavailable);
+      setError(unavailable.trim() ? unavailable : null);
       setText("");
       setLoading(false);
       return;
@@ -101,13 +101,12 @@ export function MaharashtraDemographicsAiPanel({
       if (gen !== runGen.current) return;
       setLoading(false);
       if (!result.ok) {
-        setError(
-          demographicsAiErrorMessage(result.reason, {
-            unavailable,
-            quota: quotaError,
-            network: networkError,
-          }),
-        );
+        const msg = demographicsAiErrorMessage(result.reason, {
+          unavailable,
+          quota: quotaError,
+          network: networkError,
+        });
+        setError(msg.trim() ? msg : null);
       }
     });
 
@@ -138,7 +137,9 @@ export function MaharashtraDemographicsAiPanel({
           <div className="desk-mh-brief-notebook-copy desk-mh-brief-content">
             <p className="desk-mh-brief-scope desk-mh-notebook-scope">{scopeLabel}</p>
 
-          {!session ? <p className="desk-mh-brief-muted">{unavailable}</p> : null}
+          {!session && unavailable.trim() ? (
+            <p className="desk-mh-brief-muted">{unavailable}</p>
+          ) : null}
           {session && loading && !text ? (
             <>
               <p className="desk-mh-brief-loading" aria-live="polite">

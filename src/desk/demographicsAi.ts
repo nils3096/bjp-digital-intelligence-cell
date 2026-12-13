@@ -26,16 +26,14 @@ import {
   buildPartyHistorySystemPrompt,
   buildPartyHistoryUserPrompt,
 } from "./config/aiPrompts";
-import { openAiChatUrl, openAiRequestHeaders } from "./openaiChat";
+import { deskOpenAiReady, openAiChatUrl, openAiRequestHeaders } from "./openaiChat";
 
 export type DemographicsAiResult =
   | { ok: true; text: string }
   | { ok: false; reason: "no_key" | "http" | "quota" | "network" | "empty" };
 
 export function demographicsAiReady(): boolean {
-  const key = import.meta.env.VITE_OPENAI_API_KEY as string | undefined;
-  if (key?.trim()) return true;
-  return import.meta.env.PROD;
+  return deskOpenAiReady();
 }
 
 function openAiModel(): string {
@@ -171,8 +169,7 @@ export async function streamOpenAiDeskCompletion(
   signal?: AbortSignal,
   maxTokens = 320,
 ): Promise<DemographicsAiResult> {
-  const key = import.meta.env.VITE_OPENAI_API_KEY as string | undefined;
-  if (!key?.trim() && !import.meta.env.PROD) return { ok: false, reason: "no_key" };
+  if (!deskOpenAiReady()) return { ok: false, reason: "no_key" };
 
   try {
     const res = await fetch(openAiChatUrl(), {
@@ -338,6 +335,6 @@ export function demographicsAiErrorMessage(
   },
 ): string {
   if (reason === "quota") return copy.quota;
-  if (reason === "network") return copy.network;
+  if (reason === "network" || reason === "http") return copy.network;
   return copy.unavailable;
 }

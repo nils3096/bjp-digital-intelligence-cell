@@ -684,7 +684,7 @@ export const viewEn: ViewCopy = {
     topVoicesFetchError: "Could not load party voices from news feeds. Try refresh.",
     topVoicesRefresh: "Refresh voices",
     topVoicesAiLoading: "Generating summary from today’s statements…",
-    topVoicesAiUnavailable: "Sign in and configure OpenAI to stream the AI summary.",
+    topVoicesAiUnavailable: "",
     topVoicesAiQuotaError: "OpenAI quota exceeded. Try again later.",
     topVoicesAiNetworkError: "Network error while generating the summary.",
     demographicsLede:
@@ -756,8 +756,7 @@ export const viewEn: ViewCopy = {
       strategicPriorities: "Strategic Priorities",
     },
     demographicsAiLoading: "Generating summary from live demographics data…",
-    demographicsAiUnavailable:
-      "Sign in and configure OpenAI (VITE_OPENAI_API_KEY in dev, or the desk OpenAI proxy in production) to enable AI summaries.",
+    demographicsAiUnavailable: "",
     demographicsAiQuotaError: "OpenAI quota exceeded. Try again later.",
     demographicsAiNetworkError: "Could not reach the AI service. Check your connection and retry.",
     demographicsAiRefresh: "Refresh summary",
@@ -766,8 +765,7 @@ export const viewEn: ViewCopy = {
     partyHistoryAiIntro:
       "ECI Vidhan Sabha results and Census of India figures by year. AI brief covers history, the current year, and suggested improvements.",
     partyHistoryAiLoading: "Preparing party history brief…",
-    partyHistoryAiUnavailable:
-      "Sign in and enable the desk AI connection to load this party history brief.",
+    partyHistoryAiUnavailable: "",
     partyHistoryAiQuotaError: "OpenAI quota exceeded. Try again later.",
     partyHistoryAiNetworkError: "Could not load the AI brief. Retry in a moment.",
     partyHistoryAiRefresh: "Regenerate brief",
@@ -1237,7 +1235,7 @@ export const viewHi: ViewCopy = {
     topVoicesFetchError: "समाचार फ़ीड से आवाज़ें लोड नहीं हुईं। पुनः प्रयास करें।",
     topVoicesRefresh: "आवाज़ें ताज़ा करें",
     topVoicesAiLoading: "आज के बयानों से सारांश तैयार हो रहा है…",
-    topVoicesAiUnavailable: "एआई सारांश के लिए साइन इन करें और OpenAI कॉन्फ़िगर करें।",
+    topVoicesAiUnavailable: "",
     topVoicesAiQuotaError: "OpenAI कोटा समाप्त। बाद में प्रयास करें।",
     topVoicesAiNetworkError: "सारांश बनाते समय नेटवर्क त्रुटि।",
     demographicsLede: "महाराष्ट्र एक नज़र में — उत्पादन में लाइव आँकड़े जोड़ें।",
@@ -1308,8 +1306,7 @@ export const viewHi: ViewCopy = {
       strategicPriorities: "रणनीतिक प्राथमिकताएँ",
     },
     demographicsAiLoading: "जनसांख्यिकी आँकड़ों से सारांश तैयार हो रहा है…",
-    demographicsAiUnavailable:
-      "AI सारांश के लिए साइन इन करें और OpenAI कनेक्शन सक्षम करें (dev में VITE_OPENAI_API_KEY या प्रॉडक्शन में desk OpenAI proxy)।",
+    demographicsAiUnavailable: "",
     demographicsAiQuotaError: "OpenAI कोटा समाप्त। बाद में पुनः प्रयास करें।",
     demographicsAiNetworkError: "AI सेवा तक पहुँच नहीं हो सकी। कनेक्शन जाँचें।",
     demographicsAiRefresh: "सारांश रीफ़्रेश करें",
@@ -1318,7 +1315,7 @@ export const viewHi: ViewCopy = {
     partyHistoryAiIntro:
       "ECI विधानसभा परिणाम और जनगणना आँकड़े वर्षवार। AI ब्रीफ: इतिहास, वर्तमान, और भविष्य के सुधार।",
     partyHistoryAiLoading: "पार्टी इतिहास ब्रीफ तैयार हो रही है…",
-    partyHistoryAiUnavailable: "AI ब्रीफ के लिए साइन इन करें और desk AI कनेक्शन सक्षम करें।",
+    partyHistoryAiUnavailable: "",
     partyHistoryAiQuotaError: "OpenAI कोटा समाप्त। बाद में पुनः प्रयास करें।",
     partyHistoryAiNetworkError: "AI ब्रीफ लोड नहीं हो सकी। कुछ देर बाद पुनः प्रयास करें।",
     partyHistoryAiRefresh: "ब्रीफ दोबारा बनाएँ",
@@ -1708,7 +1705,7 @@ export const viewMr: ViewCopy = {
     topVoicesFetchError: "बातमी फीडवरून आवाज लोड झाल्या नाहीत. पुन्हा प्रयत्न करा.",
     topVoicesRefresh: "आवाज ताज्या करा",
     topVoicesAiLoading: "आजच्या विधानांवरून सारांश तयार होत आहे…",
-    topVoicesAiUnavailable: "एआय सारांशासाठी साइन इन करा आणि OpenAI सेट करा.",
+    topVoicesAiUnavailable: "",
     topVoicesAiQuotaError: "OpenAI कोटा संपला. नंतर प्रयत्न करा.",
     topVoicesAiNetworkError: "सारांश करताना नेटवर्क त्रुटी.",
     demographicsLede: "महाराष्ट्र एक दृष्टीक्षेपात — प्रोडक्शनमध्ये लाइव आकडे जोडा.",
@@ -1779,8 +1776,7 @@ export const viewMr: ViewCopy = {
       strategicPriorities: "ध्येय प्राधान्ये",
     },
     demographicsAiLoading: "जनसांख्यिकी आकड्यांवरून सारांश तयार होत आहे…",
-    demographicsAiUnavailable:
-      "AI सारांशासाठी साइन इन करा आणि OpenAI कनेक्शन सक्षम करा (dev मध्ये VITE_OPENAI_API_KEY किंवा production मध्ये desk OpenAI proxy).",
+    demographicsAiUnavailable: "",
     demographicsAiQuotaError: "OpenAI कोटा संपला. नंतर पुन्हा प्रयत्न करा.",
     demographicsAiNetworkError: "AI सेवेपर्यंत पोहोच होऊ शकली नाही. कनेक्शन तपासा.",
     demographicsAiRefresh: "सारांश रिफ्रेश करा",
@@ -1789,7 +1785,7 @@ export const viewMr: ViewCopy = {
     partyHistoryAiIntro:
       "ECI विधानसभा निकाल आणि जनगणना आकडे वर्षनिहाय. AI ब्रीफ: इतिहास, सद्यस्थिती आणि भविष्यातील सुधारणा.",
     partyHistoryAiLoading: "पक्ष इतिहास ब्रीफ तयार होत आहे…",
-    partyHistoryAiUnavailable: "AI ब्रीफसाठी साइन इन करा आणि desk AI कनेक्शन सक्षम करा.",
+    partyHistoryAiUnavailable: "",
     partyHistoryAiQuotaError: "OpenAI कोटा संपला. नंतर पुन्हा प्रयत्न करा.",
     partyHistoryAiNetworkError: "AI ब्रीफ लोड होऊ शकली नाही. थोड्यावेळाने पुन्हा प्रयत्न करा.",
     partyHistoryAiRefresh: "ब्रीफ पुन्हा तयार करा",

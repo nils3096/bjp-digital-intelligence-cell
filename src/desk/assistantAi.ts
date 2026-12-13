@@ -1,4 +1,5 @@
 import type { DeskAssistantContext } from "./assistantEngine";
+import { deskOpenAiReady } from "./openaiChat";
 import { geoLabel } from "./geo";
 import { uniqueStories, type Observation } from "./pilot/evidence";
 import { masterLabel } from "./newsTopicMaster";
@@ -16,8 +17,7 @@ export type StreamAssistantResult =
   | { ok: false; reason: "no_key" | "http" | "quota" | "network" | "empty" };
 
 export function assistantAiReady(): boolean {
-  const key = import.meta.env.VITE_OPENAI_API_KEY as string | undefined;
-  return Boolean(key?.trim());
+  return deskOpenAiReady();
 }
 
 function openAiModel(): string {

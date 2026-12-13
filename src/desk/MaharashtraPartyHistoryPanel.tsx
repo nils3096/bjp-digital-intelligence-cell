@@ -141,7 +141,7 @@ export function MaharashtraPartyHistoryPanel({ districtName, copy }: Props) {
       return;
     }
     if (!ready) {
-      setError(copy.unavailable);
+      setError(copy.unavailable.trim() ? copy.unavailable : null);
       setText("");
       setLoading(false);
       return;
@@ -170,13 +170,12 @@ export function MaharashtraPartyHistoryPanel({ districtName, copy }: Props) {
       if (gen !== runGen.current) return;
       setLoading(false);
       if (!result.ok) {
-        setError(
-          demographicsAiErrorMessage(result.reason, {
-            unavailable: copy.unavailable,
-            quota: copy.quotaError,
-            network: copy.networkError,
-          }),
-        );
+        const msg = demographicsAiErrorMessage(result.reason, {
+          unavailable: copy.unavailable,
+          quota: copy.quotaError,
+          network: copy.networkError,
+        });
+        setError(msg.trim() ? msg : null);
       }
     });
 
@@ -314,7 +313,9 @@ export function MaharashtraPartyHistoryPanel({ districtName, copy }: Props) {
       <section className="desk-mh-brief desk-mh-brief--history" aria-labelledby="desk-mh-party-history-ai">
         <div className="desk-mh-brief-inner">
           <div className="desk-mh-brief-body">
-            {!session ? <p className="desk-mh-brief-muted">{copy.unavailable}</p> : null}
+            {!session && copy.unavailable.trim() ? (
+              <p className="desk-mh-brief-muted">{copy.unavailable}</p>
+            ) : null}
             {session && loading && !text ? (
               <p className="desk-mh-brief-loading" aria-live="polite">
                 {copy.loadingLabel}

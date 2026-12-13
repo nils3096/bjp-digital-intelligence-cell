@@ -311,7 +311,7 @@ export function TopVoicesView() {
     if (!session) {
       setAllVoices([]);
       setVoicesLoading(false);
-      setVoicesError(v.topVoicesAiUnavailable);
+      setVoicesError(null);
       return;
     }
     const gen = ++voicesGen.current;
