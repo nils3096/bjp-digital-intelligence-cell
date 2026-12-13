@@ -69,7 +69,7 @@ export const RECORDED_STAND_ID = "ST1";
 export const PAST_POSITION_ID = "PA1";
 export const OPPOSITION_POSITION_ID = "OP1";
 
-export const SAMPLE_LABEL = "BJP Digital Intelligence Cell";
+export const SAMPLE_LABEL = "दृष्टीकोण-AI";
 
 export const DIGEST_DEADLINE_HOUR = 7;
 export const ALERT_LATENCY_MINUTES = 60;

@@ -3,7 +3,7 @@ import { useDesk } from "./deskStore";
 
 /** Scroll-driven progress + reveal-on-scroll (Apple-style polish, no heavy 3D). */
 export function DeskEffects() {
-  const { pg, introBlocking } = useDesk();
+  const { pg, introBlocking, session } = useDesk();
 
   useEffect(() => {
     const bar = document.querySelector<HTMLElement>(".desk-scroll-progress");
@@ -65,7 +65,7 @@ export function DeskEffects() {
       window.clearTimeout(tLate);
       obs.disconnect();
     };
-  }, [introBlocking, pg]);
+  }, [introBlocking, pg, session]);
 
   return null;
 }

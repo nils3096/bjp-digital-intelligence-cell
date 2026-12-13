@@ -171,7 +171,7 @@ async function fetchAiAssignments(stories: Observation[]): Promise<Map<number, n
           {
             role: "system",
             content: [
-              "You classify Indian news headlines for the BJP Digital Intelligence Cell.",
+              "You classify Indian news headlines for Drishtikon-AI (दृष्टीकोण-AI).",
               "Use ONLY the 10 master category ids below. Do not invent new topics or use place names (e.g. Punjab, India) as categories.",
               "Pick the single best category by subject of the story — e.g. delimitation → 1, GDP → 2, highway → 6, army → 8.",
               "State or city names alone do not define the category; use what the story is about.",

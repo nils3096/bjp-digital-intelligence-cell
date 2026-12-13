@@ -72,6 +72,11 @@ function DeskShell() {
     setIntroBlocking(pg === 0 && introCover);
   }, [introCover, pg, setIntroBlocking]);
 
+  useEffect(() => {
+    if (introCover) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pg, introCover]);
+
   return (
     <div
       className={`app desk-app-wrap desk-theme-portrait${pg === 0 && introCover ? " is-intro" : ""}${guestLanding ? " is-guest-landing" : ""}`}

@@ -1,6 +1,7 @@
 import type { Geography } from "./types";
 import indiaStatesDistricts from "./india-states-districts.json";
 import geographyExtensions from "./geography-extensions.json";
+import mhAssembly from "../../data/states/maharashtra/assembly-constituencies.json";
 
 export type IndiaStatesDistrictsConfig = {
   version: number;
@@ -30,7 +31,17 @@ export function buildGeographies(): Geography[] {
     }
   }
   for (const geo of extensions.geographies) {
+    if (geo.type === "assembly") continue;
     rows.push(geo);
+  }
+  for (const ac of mhAssembly.constituencies) {
+    const reserved = ac.reserved ? ` (${ac.reserved})` : "";
+    rows.push({
+      id: `mh-ac-${String(ac.acNo).padStart(3, "0")}`,
+      name: `${ac.name}${reserved}`,
+      type: "assembly",
+      parentId: ac.districtGeoId,
+    });
   }
   return rows;
 }

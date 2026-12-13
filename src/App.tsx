@@ -1,5 +1,10 @@
 import { DeskApp } from "./desk/DeskApp";
+import { DeskErrorBoundary } from "./DeskErrorBoundary";
 
 export default function App() {
-  return <DeskApp />;
+  return (
+    <DeskErrorBoundary>
+      <DeskApp />
+    </DeskErrorBoundary>
+  );
 }

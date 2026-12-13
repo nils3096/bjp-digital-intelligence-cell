@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { assistantAiReady, streamDeskAssistantChat, type AssistantChatTurn } from "./assistantAi";
 import { answerDeskQuestion, buildAssistantSuggestions } from "./assistantEngine";
+import { DeskAssistantFabCanvas } from "./DeskAssistantFabCanvas";
 import { useDesk } from "./deskStore";
 
 type ChatLine = { id: string; role: "user" | "assistant"; text: string };
@@ -247,7 +248,7 @@ export function DeskAssistantDock() {
         hidden={open}
         onClick={() => setOpen(true)}
       >
-        <img src={`${import.meta.env.BASE_URL}desk/party-lotus.png`} alt="" width={52} height={52} />
+        <DeskAssistantFabCanvas />
       </button>
       {open && (
         <button type="button" className="desk-assist-backdrop" aria-label={bundle.close} onClick={dismiss} />

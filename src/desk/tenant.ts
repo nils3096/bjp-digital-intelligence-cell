@@ -1,19 +1,34 @@
+import type { DeskLocale } from "./i18n";
 import { deskAsset } from "./siteUrl";
 
 export const TENANT = {
   stateName: { en: "Maharashtra", hi: "महाराष्ट्र", mr: "महाराष्ट्र" },
   hostParty: { en: "BJP", hi: "भाजपा", mr: "भाजप" },
   brandTitle: {
-    en: "BJP Digital Intelligence Cell",
-    hi: "भाजपा डिजिटल इंटेलिजेंस सेल",
-    mr: "भाजप डिजिटल इंटेलिजन्स सेल",
+    en: "Drishtikon-AI",
+    hi: "दृष्टीकोण-AI",
+    mr: "दृष्टीकोण-AI",
+  },
+  brandTagline: {
+    en: "AI-based political strategy platform for karyakartas",
+    hi: "कार्यकर्ताओं के लिए AI आधारित राजनीतिक रणनीति मंच",
+    mr: "कार्यकर्त्यांसाठी AI आधारित राजकीय रणनीती मंच",
+  },
+  platformSubtitle: {
+    en: "Maharashtra Political Leadership Intelligence Platform",
+    hi: "महाराष्ट्र राजनीतिक नेतृत्व इंटेलिजेंस मंच",
+    mr: "महाराष्ट्र राजकीय नेतृत्व इंटेलिजन्स मंच",
   },
   kicker: {
-    en: "BJP",
-    hi: "भाजपा",
-    mr: "भाजप",
+    en: "Insights · Sentiment · Governance · Strategy",
+    hi: "अंतर्दृष्टि · भावना · शासन · रणनीति",
+    mr: "अंतर्दृष्टी · भावना · शासन · रणनीती",
   },
-  brandMarkSrc: deskAsset("party-lotus.png?v=bare"),
+  brandMarkByLocale: {
+    en: deskAsset("drishtikon-brand-en.jpg"),
+    hi: deskAsset("drishtikon-brand-hi.jpg"),
+    mr: deskAsset("drishtikon-brand-mr-topbar.jpg"),
+  },
   parties: {
     en: ["BJP", "Congress", "NCP"] as const,
     hi: ["भाजपा", "कांग्रेस", "एनसीपी"] as const,
@@ -69,3 +84,10 @@ export const TENANT = {
     ["#record-assembly-process", "#record-city-launch"],
   ] as const,
 } as const;
+
+const BRAND_MARK_ASSET_REV = "5";
+
+export function brandMarkSrc(locale: DeskLocale): string {
+  const base = TENANT.brandMarkByLocale[locale];
+  return `${base}?v=${BRAND_MARK_ASSET_REV}`;
+}

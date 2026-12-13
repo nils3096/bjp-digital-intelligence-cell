@@ -4,9 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/vite-dev.mjs",
+    "dev:raw": "vite",
     "build": "tsc --noEmit && vite build",
     "build:intro-frames": "python scripts/rebuild-intro-frames-1080.py",
+    "build:assistant-frames": "python scripts/rebuild-assistant-frames-1080.py",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,4 +1,15 @@
+import { Readable } from "node:stream";
 import type { DeskHttpResponse } from "./deskHttp";
+
+function requestWantsStream(body: Buffer | null | undefined): boolean {
+  if (!body?.length) return false;
+  try {
+    const parsed = JSON.parse(body.toString("utf8")) as { stream?: boolean };
+    return parsed.stream === true;
+  } catch {
+    return false;
+  }
+}
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_PER_IP = 45;
@@ -78,6 +89,19 @@ export async function proxyOpenAI(input: OpenAiProxyInput): Promise<DeskHttpResp
     const headers: Record<string, string> = {};
     const ctype = upstream.headers.get("content-type");
     if (ctype) headers["Content-Type"] = ctype;
+    const cacheControl = upstream.headers.get("cache-control");
+    if (cacheControl) headers["Cache-Control"] = cacheControl;
+
+    const wantsStream =
+      requestWantsStream(body) || (ctype?.includes("text/event-stream") ?? false);
+
+    if (wantsStream && upstream.body) {
+      return {
+        status: upstream.status,
+        headers,
+        stream: Readable.fromWeb(upstream.body as import("node:stream/web").ReadableStream),
+      };
+    }
 
     return {
       status: upstream.status,

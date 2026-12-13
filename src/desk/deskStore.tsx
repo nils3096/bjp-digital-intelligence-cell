@@ -3,6 +3,7 @@ import { DRAFT_ACTIONS, STATE_NAME } from "./fixtures";
 import { geoLabel } from "./geo";
 import { getBundle, indexFromLocale, localeFromIndex, type DeskBundle, type DeskLocale } from "./i18n";
 import { num } from "./format";
+import { DESK_PAGE_PARTY_HISTORY } from "./deskPages";
 import {
   assertAccess,
   type DeskContext,
@@ -78,8 +79,11 @@ export type DeskNewsOpen = {
   href?: string;
 };
 
+export type DeskOverlay = "archive" | null;
+
 type DeskState = {
   pg: number;
+  deskOverlay: DeskOverlay;
   role: number;
   g: string;
   topicIndex: number;
@@ -174,6 +178,9 @@ type DeskState = {
   /** True while lotus frame intro is visible — pauses heavy session fetches. */
   introBlocking: boolean;
   setIntroBlocking: (block: boolean) => void;
+  /** District context carried from My Demographics → Party History (null = whole state). */
+  partyHistoryDistrict: string | null;
+  openPartyHistory: (districtName: string | null) => void;
 };
 
 const DeskCtx = createContext<DeskState | null>(null);
@@ -193,6 +200,7 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   const draftTextRefs = useRef<Record<number, string>>({});
 
   const [pg, setPg] = useState(0);
+  const [deskOverlay, setDeskOverlay] = useState<DeskOverlay>(null);
   const [role, setRoleState] = useState(0);
   const [g, setGState] = useState(scopeForRole(0));
   const [topicIndex, setTopicIndex] = useState(-1);
@@ -235,6 +243,7 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   const [auditOk, setAuditOk] = useState<boolean | null>(null);
   const [session, setSession] = useState<DeskSession | null>(loadSession);
   const [introBlocking, setIntroBlocking] = useState(true);
+  const [partyHistoryDistrict, setPartyHistoryDistrict] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [directory, setDirectory] = useState<DirectoryState>(() => loadDirectory());
   const pendingIdentity = useRef<string | null>(null);
@@ -614,9 +623,18 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   );
 
   const go = useCallback((n: number) => {
+    setDeskOverlay(null);
     setPg(n);
     setFlash("");
   }, []);
+
+  const openPartyHistory = useCallback(
+    (districtName: string | null) => {
+      setPartyHistoryDistrict(districtName);
+      go(DESK_PAGE_PARTY_HISTORY);
+    },
+    [go],
+  );
 
   const say = useCallback((s: string) => setFlash(s), []);
 
@@ -800,14 +818,12 @@ export function DeskProvider({ children }: { children: ReactNode }) {
     window.speechSynthesis?.cancel();
   }, []);
 
-  const openCase = useCallback(
-    (i: number) => {
-      setCi(i);
-      setTab(0);
-      go(3);
-    },
-    [go],
-  );
+  const openCase = useCallback((i: number) => {
+    setCi(i);
+    setTab(0);
+    setDeskOverlay("archive");
+    setFlash("");
+  }, []);
 
   const choices = useCallback(() => {
     return DRAFT_ACTIONS.filter((_, i) => !(role === 6 && mcc && i === 2));
@@ -973,6 +989,7 @@ export function DeskProvider({ children }: { children: ReactNode }) {
 
   const value: DeskState = {
     pg,
+    deskOverlay,
     role,
     g,
     topicIndex,
@@ -1063,6 +1080,8 @@ export function DeskProvider({ children }: { children: ReactNode }) {
     trendingLoading,
     introBlocking,
     setIntroBlocking,
+    partyHistoryDistrict,
+    openPartyHistory,
   };
 
   return <DeskCtx.Provider value={value}>{children}</DeskCtx.Provider>;

@@ -1,0 +1,135 @@
+{
+  "id": "maharashtra",
+  "scopeKey": "mh-state",
+  "displayName": "Maharashtra",
+  "populationCrore": 12.93,
+  "populationBreakdown": {
+    "maleCr": 6.73,
+    "femaleCr": 6.2,
+    "ruralCr": 6.55,
+    "urbanCr": 6.38,
+    "sourceNote": "Population estimate (2026-style projection); religion from Census 2011 C-01. Connect live APIs in production."
+  },
+  "religion": [
+    {
+      "id": "hindu",
+      "label": "Hindu",
+      "count": 89703057,
+      "color": "#f47721"
+    },
+    {
+      "id": "muslim",
+      "label": "Muslim",
+      "count": 12971152,
+      "color": "#1c6b4a"
+    },
+    {
+      "id": "buddhist",
+      "label": "Buddhist",
+      "count": 6531200,
+      "color": "#2563eb"
+    },
+    {
+      "id": "jain",
+      "label": "Jain",
+      "count": 1400349,
+      "color": "#7c3aed"
+    },
+    {
+      "id": "christian",
+      "label": "Christian",
+      "count": 1080073,
+      "color": "#dc2626"
+    },
+    {
+      "id": "sikh",
+      "label": "Sikh",
+      "count": 223247,
+      "color": "#ca8a04"
+    },
+    {
+      "id": "other",
+      "label": "Other / not stated",
+      "count": 465255,
+      "color": "#64748b"
+    }
+  ],
+  "economy": {
+    "gsdpNominalCrore": 4531518,
+    "fiscalYear": "2024-25",
+    "estimateKind": "advance",
+    "sourceNote": "Economic Survey of Maharashtra 2024-25, Directorate of Economics & Statistics (Planning Dept.)."
+  },
+  "stateDemographics": {
+    "urbanPct": 45.2,
+    "ruralPct": 54.8,
+    "literacyPct": 82.34,
+    "literacySourceNote": "Census of India 2011, Maharashtra state.",
+    "unemploymentPct": 6.5,
+    "unemploymentSourceNote": "Desk benchmark (district-weighted model); replace with PLFS state series when wired.",
+    "age": {
+      "youthPct": 38.2,
+      "middlePct": 46.8,
+      "seniorPct": 15
+    },
+    "religionSharePct": [
+      79.82521862888387,
+      11.542806665646683,
+      5.812003351334686,
+      1.2461466623343607,
+      0.96113851906022,
+      0.19866369306948412,
+      0.41402247967069133
+    ]
+  },
+  "choropleth": {
+    "defaultDistrictPopulationLakh": 22,
+    "districtAliases": {
+      "buldana": "buldhana",
+      "chhatrapati sambhajinagar": "aurangabad",
+      "osmanabad": "dharashiv"
+    },
+    "districtPopulationLakh": {
+      "thane": 140,
+      "pune": 125,
+      "mumbai suburban": 105,
+      "palghar": 78,
+      "nashik": 75,
+      "nagpur": 60,
+      "ahmednagar": 60,
+      "aurangabad": 50,
+      "chhatrapati sambhajinagar": 50,
+      "solapur": 50,
+      "jalgaon": 48,
+      "kolhapur": 45,
+      "raigad": 42,
+      "satara": 38,
+      "sangli": 36,
+      "nanded": 35,
+      "amravati": 32,
+      "jalna": 30,
+      "latur": 30,
+      "akola": 28,
+      "parbhani": 26,
+      "yavatmal": 26,
+      "osmanabad": 24,
+      "dharashiv": 24,
+      "buldhana": 24,
+      "wardha": 22,
+      "beed": 22,
+      "gondia": 20,
+      "washim": 18,
+      "hingoli": 18,
+      "nandurbar": 18,
+      "ratnagiri": 16,
+      "sindhudurg": 10,
+      "bhandara": 18,
+      "chandrapur": 28,
+      "gadchiroli": 14,
+      "dhule": 32,
+      "nandurabar": 18,
+      "mumbai": 85,
+      "mumbai city": 30
+    }
+  }
+}

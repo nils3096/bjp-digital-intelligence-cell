@@ -41,7 +41,7 @@ export const PAGES = [
   "सादरीकरण मार्गदर्शक",
 ] as const;
 
-export const SAMPLE_LABEL = "BJP Digital Intelligence Cell";
+export const SAMPLE_LABEL = "दृष्टीकोण-AI";
 export const ALL_TOPICS = "सर्व विषय";
 export const STATE_NAME = TENANT.stateName.mr;
 

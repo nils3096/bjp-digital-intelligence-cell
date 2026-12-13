@@ -7,7 +7,7 @@ Edit these files when states or districts change. Application code reads them vi
 | File | Purpose |
 |------|---------|
 | `india-states-districts.json` | All states/UTs and their districts (nested under each state). |
-| `geography-extensions.json` | Optional finer levels (region, assembly, municipality, ward) for drill-down in profiles. |
+| `geography-extensions.json` | Optional finer levels (region, municipality, ward). Maharashtra’s 288 assembly seats load from `data/states/maharashtra/assembly-constituencies.json`. |
 
 ## `india-states-districts.json` schema
 

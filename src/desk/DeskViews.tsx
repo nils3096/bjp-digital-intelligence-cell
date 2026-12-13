@@ -23,6 +23,16 @@ import { uniqueStories, type Observation } from "./pilot/evidence";
 import { topicBlocksForCase } from "./pilot/topicBlocks";
 import { DeskDirectoryAdmin } from "./DeskDirectoryAdmin";
 import { DeskStoryList, type StoryListSpec } from "./DeskStoryList";
+import { DESK_UNDER_DEVELOPMENT_PAGES } from "./deskPages";
+import {
+  DemographicsView,
+  ManifestoGovView,
+  MeetingPrepView,
+  OppositionView,
+  PartyHistoryView,
+  TopicsStandView,
+  TopVoicesView,
+} from "./MahaNagarViews";
 
 const DRAFT_AWAIT = "माध्यम कक्षाच्या मंजुरीच्या प्रतीक्षेत";
 const TONE_STANCES = 4;
@@ -218,6 +228,7 @@ function TrendsView() {
 
   return (
     <>
+      <h2 className="desk-view-title desk-view-title--inset">{bundle.pages[1]}</h2>
       <div className="desk-trends-first">
       <GeoControls withTopic={false} />
       <Box>
@@ -525,7 +536,7 @@ function ArchiveView() {
           <Box>
             <h2>{v.archiveNextCheck}</h2>
             <p>{c.next}</p>
-            <button type="button" className="primary" onClick={() => go(6)}>
+            <button type="button" className="primary" onClick={() => go(7)}>
               {v.archiveDraftBtn}
             </button>
           </Box>
@@ -571,6 +582,7 @@ function PeopleView() {
   const c = bundle.cases[ci]!;
   return (
     <>
+      <h2 className="desk-view-title">{bundle.view.workspaceTiles.topVoices}</h2>
       <CaseTabs />
       <div className="desk-cards">
         {c.people.map(([n, r, d, srcIdx]) => (
@@ -900,13 +912,15 @@ function AdminView() {
 }
 
 function DevelopingView() {
-  const { bundle } = useDesk();
+  const { bundle, pg } = useDesk();
   const v = bundle.view;
+  const section = bundle.pages[pg] ?? "";
   return (
     <Box>
+      {section ? <h2 className="desk-view-title">{section}</h2> : null}
       <div className="desk-developing">
-        <h2>{v.developingTitle}</h2>
-        <p>{v.developingBody}</p>
+        <p className="desk-developing-kicker">{v.developingTitle}</p>
+        {v.developingBody ? <p>{v.developingBody}</p> : null}
       </div>
     </Box>
   );
@@ -964,35 +978,42 @@ function GuideView() {
 }
 
 const VIEWS = [
-  HomeView,
+  DemographicsView,
   TrendsView,
-  SentimentView,
-  DevelopingView,
-  DevelopingView,
-  DevelopingView,
-  DevelopingView,
-  DevelopingView,
-  ControlsView,
-  DevelopingView,
+  ManifestoGovView,
+  TopVoicesView,
+  TopicsStandView,
+  PartyHistoryView,
+  OppositionView,
+  MeetingPrepView,
 ];
 
 /** Full pages kept until Archive, Figures, Watch, Drafts, Voice, Controls, and Guide reopen. */
 export const deferredDeskViews = {
+  HomeView,
+  SentimentView,
   ArchiveView,
-  PeopleView,
   WatchView,
   WorkflowView,
   VoiceView,
   AdminView,
   GuideView,
+  DevelopingView,
+  ControlsView,
 };
 
 export function DeskCurrentView() {
-  const { pg, session } = useDesk();
+  const { pg, session, deskOverlay } = useDesk();
   if (!session) {
     if (pg === 0) return null;
     return <LoginGateView />;
   }
-  const View = VIEWS[pg] ?? HomeView;
+  if (deskOverlay === "archive") {
+    return <ArchiveView />;
+  }
+  if (DESK_UNDER_DEVELOPMENT_PAGES.has(pg)) {
+    return <DevelopingView />;
+  }
+  const View = VIEWS[pg] ?? DemographicsView;
   return <View />;
 }

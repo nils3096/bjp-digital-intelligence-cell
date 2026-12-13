@@ -6,5 +6,9 @@ export function sendDeskHttp(res: ServerResponse, r: DeskHttpResponse): void {
   for (const [k, v] of Object.entries(r.headers)) {
     res.setHeader(k, v);
   }
-  res.end(r.body);
+  if (r.stream) {
+    r.stream.pipe(res);
+    return;
+  }
+  res.end(r.body ?? "");
 }

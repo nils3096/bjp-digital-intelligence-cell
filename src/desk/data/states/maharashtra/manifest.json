@@ -1,0 +1,20 @@
+{
+  "id": "maharashtra",
+  "mapFile": "map.json",
+  "stateFile": "state.json",
+  "districtsFile": "districts.json",
+  "assemblySeatsFile": "assembly-seats.json",
+  "assemblyConstituenciesFile": "assembly-constituencies.json",
+  "assemblyHistoryFile": "assembly-history.json",
+  "assemblyPartyColors": {
+    "bjp": "#f47721",
+    "shs": "#b91c1c",
+    "ncp": "#2563eb",
+    "inc": "#138808",
+    "other": "#64748b"
+  },
+  "assemblyMeta": {
+    "electionYear": 2024,
+    "totalSeats": 288
+  }
+}

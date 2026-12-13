@@ -7,14 +7,19 @@ export function Box({
   children,
   hero,
   revealDelay,
+  className,
 }: {
   children: React.ReactNode;
   hero?: boolean;
   revealDelay?: 1 | 2 | 3;
+  className?: string;
 }) {
   const delay = revealDelay ? ` desk-reveal-d${revealDelay}` : "";
+  const extra = className ? ` ${className}` : "";
   return (
-    <article className={`desk-box desk-reveal${delay}${hero ? " hero" : ""}`}>{children}</article>
+    <article className={`desk-box desk-reveal${delay}${hero ? " hero" : ""}${extra}`}>
+      {children}
+    </article>
   );
 }
 

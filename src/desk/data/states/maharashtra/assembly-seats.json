@@ -1,0 +1,300 @@
+{
+  "stateTotal": {
+    "total": 288,
+    "bjp": 132,
+    "shs": 77,
+    "ncp": 52,
+    "inc": 16,
+    "other": 11
+  },
+  "byDistrict": {
+    "ahmednagar": {
+      "total": 12,
+      "bjp": 4,
+      "shs": 2,
+      "ncp": 5,
+      "inc": 1,
+      "other": 0
+    },
+    "akola": {
+      "total": 5,
+      "bjp": 3,
+      "shs": 1,
+      "ncp": 0,
+      "inc": 1,
+      "other": 0
+    },
+    "amravati": {
+      "total": 8,
+      "bjp": 5,
+      "shs": 1,
+      "ncp": 1,
+      "inc": 0,
+      "other": 1
+    },
+    "aurangabad": {
+      "total": 9,
+      "bjp": 3,
+      "shs": 6,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "beed": {
+      "total": 6,
+      "bjp": 2,
+      "shs": 0,
+      "ncp": 4,
+      "inc": 0,
+      "other": 0
+    },
+    "bhandara": {
+      "total": 3,
+      "bjp": 0,
+      "shs": 1,
+      "ncp": 1,
+      "inc": 1,
+      "other": 0
+    },
+    "buldhana": {
+      "total": 7,
+      "bjp": 4,
+      "shs": 2,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "chandrapur": {
+      "total": 6,
+      "bjp": 5,
+      "shs": 0,
+      "ncp": 0,
+      "inc": 1,
+      "other": 0
+    },
+    "dhule": {
+      "total": 5,
+      "bjp": 4,
+      "shs": 1,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "gadchiroli": {
+      "total": 3,
+      "bjp": 1,
+      "shs": 0,
+      "ncp": 1,
+      "inc": 1,
+      "other": 0
+    },
+    "gondia": {
+      "total": 4,
+      "bjp": 3,
+      "shs": 0,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "hingoli": {
+      "total": 3,
+      "bjp": 1,
+      "shs": 1,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "jalgaon": {
+      "total": 11,
+      "bjp": 5,
+      "shs": 5,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "jalna": {
+      "total": 5,
+      "bjp": 3,
+      "shs": 2,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "kolhapur": {
+      "total": 10,
+      "bjp": 2,
+      "shs": 3,
+      "ncp": 1,
+      "inc": 0,
+      "other": 4
+    },
+    "latur": {
+      "total": 6,
+      "bjp": 3,
+      "shs": 0,
+      "ncp": 2,
+      "inc": 1,
+      "other": 0
+    },
+    "mumbai": {
+      "total": 10,
+      "bjp": 4,
+      "shs": 4,
+      "ncp": 0,
+      "inc": 2,
+      "other": 0
+    },
+    "mumbai suburban": {
+      "total": 26,
+      "bjp": 11,
+      "shs": 12,
+      "ncp": 2,
+      "inc": 1,
+      "other": 0
+    },
+    "nagpur": {
+      "total": 12,
+      "bjp": 8,
+      "shs": 1,
+      "ncp": 0,
+      "inc": 3,
+      "other": 0
+    },
+    "nanded": {
+      "total": 9,
+      "bjp": 5,
+      "shs": 3,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "nandurbar": {
+      "total": 4,
+      "bjp": 2,
+      "shs": 1,
+      "ncp": 0,
+      "inc": 1,
+      "other": 0
+    },
+    "nashik": {
+      "total": 15,
+      "bjp": 5,
+      "shs": 2,
+      "ncp": 7,
+      "inc": 0,
+      "other": 1
+    },
+    "osmanabad": {
+      "total": 4,
+      "bjp": 1,
+      "shs": 3,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "palghar": {
+      "total": 6,
+      "bjp": 3,
+      "shs": 2,
+      "ncp": 0,
+      "inc": 0,
+      "other": 1
+    },
+    "parbhani": {
+      "total": 4,
+      "bjp": 1,
+      "shs": 1,
+      "ncp": 1,
+      "inc": 0,
+      "other": 1
+    },
+    "pune": {
+      "total": 21,
+      "bjp": 9,
+      "shs": 2,
+      "ncp": 9,
+      "inc": 0,
+      "other": 1
+    },
+    "raigad": {
+      "total": 7,
+      "bjp": 3,
+      "shs": 3,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "ratnagiri": {
+      "total": 5,
+      "bjp": 0,
+      "shs": 4,
+      "ncp": 1,
+      "inc": 0,
+      "other": 0
+    },
+    "sangli": {
+      "total": 8,
+      "bjp": 4,
+      "shs": 1,
+      "ncp": 2,
+      "inc": 1,
+      "other": 0
+    },
+    "satara": {
+      "total": 8,
+      "bjp": 4,
+      "shs": 2,
+      "ncp": 2,
+      "inc": 0,
+      "other": 0
+    },
+    "sindhudurg": {
+      "total": 3,
+      "bjp": 1,
+      "shs": 2,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "solapur": {
+      "total": 11,
+      "bjp": 5,
+      "shs": 1,
+      "ncp": 4,
+      "inc": 0,
+      "other": 1
+    },
+    "thane": {
+      "total": 18,
+      "bjp": 9,
+      "shs": 6,
+      "ncp": 2,
+      "inc": 0,
+      "other": 1
+    },
+    "wardha": {
+      "total": 4,
+      "bjp": 4,
+      "shs": 0,
+      "ncp": 0,
+      "inc": 0,
+      "other": 0
+    },
+    "washim": {
+      "total": 3,
+      "bjp": 2,
+      "shs": 0,
+      "ncp": 0,
+      "inc": 1,
+      "other": 0
+    },
+    "yavatmal": {
+      "total": 7,
+      "bjp": 3,
+      "shs": 2,
+      "ncp": 1,
+      "inc": 1,
+      "other": 0
+    }
+  }
+}

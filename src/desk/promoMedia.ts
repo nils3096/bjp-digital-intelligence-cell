@@ -41,37 +41,36 @@ export type LivePromo = {
   stories?: MatterStory[];
 };
 
+const GUEST_HERO_CACHE = "v=20261213";
+
+function guestHeroAsset(file: string): string {
+  return deskAsset(`${file}?${GUEST_HERO_CACHE}`);
+}
+
 const HERO_SLIDES_EN: HeroSlide[] = [
   {
-    src: deskAsset("years-of-transformation-wide.jpg"),
+    src: guestHeroAsset("guest-hero-12-years-en.jpg"),
     alt: "12 years of transformation",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: deskAsset("nda-footprints-wide.jpg"),
-    alt: "Our footprints · NDA in 22 states",
+    src: guestHeroAsset("guest-hero-loksabha-en.jpg"),
+    alt: "Our footprints · BJP-led NDA in 22 states",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: deskAsset("atal-tribute-wide.jpg"),
-    alt: "Tribute to Atal Bihari Vajpayee",
+    src: guestHeroAsset("guest-hero-atal-en.jpg"),
+    alt: "Tribute to Shri Atal Bihari Vajpayee",
     graphic: true,
     fit: "contain",
     frame: "wide",
   },
   {
-    src: deskAsset("rise-of-bjp-infographic.jpg"),
-    alt: "The rise of the BJP — Lok Sabha seat distribution since independence",
-    graphic: true,
-    fit: "contain",
-    frame: "standard",
-  },
-  {
-    src: deskAsset("modi-shah-vision-poster.jpg"),
+    src: guestHeroAsset("guest-hero-8-models-en.jpg"),
     alt: "Vote for India, vote for Modi — Vision of Modi with Brand India, Rainbow of India, and 8 Point Development Model",
     graphic: true,
     fit: "contain",
@@ -81,37 +80,29 @@ const HERO_SLIDES_EN: HeroSlide[] = [
 
 const HERO_SLIDES_HI: HeroSlide[] = [
   {
-    src: deskAsset("years-of-transformation-wide.jpg"),
-    alt: "१२ वर्षों का परिवर्तन",
+    src: guestHeroAsset("guest-hero-12-years-hi.jpg"),
+    alt: "१२ वर्षों में ऐतिहासिक परिवर्तन",
     graphic: true,
     fit: "contain",
     frame: "wide",
-    caption: "गुणोत्तर विकास · शासन और जनकल्याण",
   },
   {
-    src: deskAsset("nda-footprints-wide.jpg"),
-    alt: "एनडीए · २२ राज्यों में उपस्थिति",
-    graphic: true,
-    frame: "wide",
-    caption: "राष्ट्रव्यापी जनसंपर्क और संगठन",
-  },
-  {
-    src: deskAsset("atal-tribute-wide.jpg"),
-    alt: "अटल बिहारी वाजपयी — श्रद्धांजलि",
-    graphic: true,
-    frame: "wide",
-    caption: "हर कार्यकर्ता के प्रेरणास्रोत, देश के प्रिय नेता",
-  },
-  {
-    src: deskAsset("rise-of-bjp-infographic.jpg"),
-    alt: "भाजप का उदय — स्वतंत्रता के बाद लोकसभा सीट वितरण",
+    src: guestHeroAsset("guest-hero-loksabha-hi.jpg"),
+    alt: "हमारे कदमों के निशान · भाजपा के नेतृत्व वाली एनडीए सरकार 22 राज्यों में",
     graphic: true,
     fit: "contain",
-    frame: "standard",
+    frame: "wide",
   },
   {
-    src: deskAsset("modi-shah-vision-poster.jpg"),
-    alt: "भारत के लिए वोट, मोदी के लिए वोट — मोदी की दृष्टि, ब्रांड इंडिया और विकास मॉडल",
+    src: guestHeroAsset("guest-hero-atal-hi.jpg"),
+    alt: "श्री अटल बिहारी वाजपेयी जी — श्रद्धांजलि",
+    graphic: true,
+    fit: "contain",
+    frame: "wide",
+  },
+  {
+    src: guestHeroAsset("guest-hero-8-models-hi.jpg"),
+    alt: "भारत के लिए वोट, मोदी के लिए वोट — मोदी का विजन",
     graphic: true,
     fit: "contain",
     frame: "standard",
@@ -120,37 +111,29 @@ const HERO_SLIDES_HI: HeroSlide[] = [
 
 const HERO_SLIDES_MR: HeroSlide[] = [
   {
-    src: deskAsset("years-of-transformation-wide.jpg"),
-    alt: "१२ वर्षांचे परिवर्तन",
+    src: guestHeroAsset("guest-hero-12-years-mr.jpg"),
+    alt: "१२ वर्षांतील ऐतिहासिक परिवर्तन",
     graphic: true,
     fit: "contain",
     frame: "wide",
-    caption: "गुणोत्तर विकास · शासन आणि जनकल्याण",
   },
   {
-    src: deskAsset("nda-footprints-wide.jpg"),
-    alt: "एनडीए · २२ राज्यांमध्ये उपस्थिती",
-    graphic: true,
-    frame: "wide",
-    caption: "राष्ट्रव्यापी जनसंपर्क आणि संघटना",
-  },
-  {
-    src: deskAsset("atal-tribute-wide.jpg"),
-    alt: "अटल बिहारी वाजपेयी — श्रद्धांजली",
-    graphic: true,
-    frame: "wide",
-    caption: "प्रत्येक कार्यकर्त्याचा प्रेरणास्रोत, देशाचे प्रिय नेते",
-  },
-  {
-    src: deskAsset("rise-of-bjp-infographic.jpg"),
-    alt: "भाजपचा उदय — स्वातंत्र्यानंतर लोकसभा जागा वितरण",
+    src: guestHeroAsset("guest-hero-loksabha-mr.jpg"),
+    alt: "आपल्या विकासाचा ठसा · भाजपा-नेतृत्वाखालील एनडीए सरकार २२ राज्यांमध्ये",
     graphic: true,
     fit: "contain",
-    frame: "standard",
+    frame: "wide",
   },
   {
-    src: deskAsset("modi-shah-vision-poster.jpg"),
-    alt: "भारतासाठी मत, मोदींसाठी मत — मोदींची दृष्टी, ब्रँड इंडिया आणि विकास मॉडेल",
+    src: guestHeroAsset("guest-hero-atal-mr.jpg"),
+    alt: "श्री अटल बिहारी वाजपेयी जी — श्रद्धांजली",
+    graphic: true,
+    fit: "contain",
+    frame: "wide",
+  },
+  {
+    src: guestHeroAsset("guest-hero-8-models-mr.jpg"),
+    alt: "भारतासाठी मतदान, मोदींसाठी मतदान — मोदींचा दूरदर्शी संकल्प",
     graphic: true,
     fit: "contain",
     frame: "standard",

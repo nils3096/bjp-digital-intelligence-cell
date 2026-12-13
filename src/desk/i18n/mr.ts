@@ -1,4 +1,4 @@
-import { CASES, DRAFT_ACTIONS, PAGES, ROLES } from "../fixtures";
+import { CASES, DRAFT_ACTIONS, ROLES } from "../fixtures";
 import type { DeskMessages } from "./types";
 import { TENANT } from "../tenant";
 
@@ -16,18 +16,25 @@ export const mr: DeskMessages = {
   footer: "अंतर्गत नोंदी · मूळ स्रोत उघडण्यासाठी इंटरनेट आवश्यक",
   navAria: "मुख्य विभाग",
   navShort: [
-    "आढावा",
-    "कल",
-    "भावना",
-    "संग्रह",
-    "व्यक्ती",
-    "लक्ष",
-    "मसुदे",
-    "ध्वनी",
-    "नियंत्रण",
-    "मार्गदर्शक",
+    "माझी लोकसंख्या",
+    "टॉप १० भावना",
+    "सरकार व जाहीरनामे",
+    "नेत्यांचा आवाज",
+    "विषय व भूमिका",
+    "पक्ष इतिहास",
+    "माझा विरोध",
+    "बैठक तयारी",
   ],
-  pages: PAGES,
+  pages: [
+    "माझी लोकसंख्या",
+    "शीर्ष १० ट्रेंडिंग भावना",
+    "माझे सरकार व जाहीरनामे",
+    "माझ्या नेत्यांचा आवाज",
+    "विषय व पक्ष भूमिका",
+    "पक्ष इतिहास",
+    "माझा विरोध",
+    "बैठक तयारी",
+  ],
   roles: ROLES,
   topics: ["शासकीय सेवा", "बाजारपेठ", "स्थानिक सुविधा"],
   topicShort: [...TENANT.topics.topicShort.mr],

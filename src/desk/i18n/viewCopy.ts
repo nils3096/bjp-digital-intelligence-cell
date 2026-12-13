@@ -1,3 +1,5 @@
+import { MANIFESTO_SUMMARY_BULLETS } from "../config/aiPrompts/manifestoSummary";
+
 export type ViewCopy = {
   records: string;
   thinEvidence: string;
@@ -72,6 +74,8 @@ export type ViewCopy = {
   guestReport: {
     eyebrow: string;
     title: readonly [string, string, string];
+    landingHeadline: string;
+    landingTagline: string;
     lede: string;
     stats: readonly { value: string; label: string }[];
     cardCaption: string;
@@ -285,6 +289,176 @@ export type ViewCopy = {
       accountRole: string;
     };
   };
+  workspaceTitle: string;
+  workspaceLede: string;
+  workspaceTiles: {
+    topVoices: string;
+    trending: string;
+    manifesto: string;
+    demographics: string;
+    topics: string;
+    history: string;
+    opposition: string;
+    meeting: string;
+  };
+  guestNav: {
+    home: string;
+    about: string;
+    features: string;
+    contact: string;
+  };
+  mahaNagar: {
+    manifestoSummary: string;
+    manifestoLede: string;
+    manifestoAiTitle: string;
+    manifestoAiBody: readonly string[];
+    manifestoProgressLabel: string;
+    manifestoProgressOverall: string;
+    manifestoAreas: readonly string[];
+    manifestoHint: string;
+    manifestoAreasTitle: string;
+    manifestoCurrentProgress: string;
+    manifestoPromises: string;
+    manifestoDelivered: string;
+    manifestoGaps: string;
+    manifestoBenefit: string;
+    manifestoRisk: string;
+    manifestoPlan: string;
+    manifestoCloseDetail: string;
+    manifestoOnTrack: string;
+    manifestoAtRisk: string;
+    manifestoClosePlanTitle: string;
+    manifestoClosePlan: readonly string[];
+    topVoicesLede: string;
+    topVoicesAiTitle: string;
+    topVoicesFilterLabel: string;
+    topVoicesFilterToday: string;
+    topVoicesFilterWeek: string;
+    topVoicesFilterLastWeek: string;
+    topVoicesPrev: string;
+    topVoicesNext: string;
+    topVoicesPage: string;
+    topVoicesEmpty: string;
+    topVoicesOpenWiki: string;
+    topVoicesOpenArticle: string;
+    topVoicesStatStatements: string;
+    topVoicesStatLeaders: string;
+    topVoicesStatShowing: string;
+    topVoicesStatPage: string;
+    topVoicesLoading: string;
+    topVoicesFetchError: string;
+    topVoicesRefresh: string;
+    topVoicesAiLoading: string;
+    topVoicesAiUnavailable: string;
+    topVoicesAiQuotaError: string;
+    topVoicesAiNetworkError: string;
+    demographicsLede: string;
+    demographicsStatLabels: readonly string[];
+    demographicsMapCaption: string;
+    demographicsMapHoverHint: string;
+    demographicsMapDistrictHint: string;
+    demographicsMapDistrictSelected: string;
+    demographicsAssemblyListTitle: string;
+    demographicsAssemblyListHint: string;
+    demographicsAssemblyClear: string;
+    demographicsAssemblyMla: string;
+    demographicsAssemblyVotes: string;
+    demographicsAssemblyMargin: string;
+    demographicsAssemblyReservedSc: string;
+    demographicsAssemblyReservedSt: string;
+    demographicsLakhSuffix: string;
+    demographicsCroreSuffix: string;
+    demographicsReligionTitle: string;
+    demographicsReligionSource: string;
+    religionCensusPalgharNote: string;
+    demographicsStateLabel: string;
+    demographicsAgeTitle: string;
+    demographicsAgeYouth: string;
+    demographicsAgeMiddle: string;
+    demographicsAgeSenior: string;
+    demographicsPopBreakdownTitle: string;
+    demographicsPopBreakdown: readonly { label: string; value: string }[];
+    demographicsTopDistrictsTitle: string;
+    demographicsAssemblySeatsTitle: string;
+    demographicsAssemblySource: string;
+    demographicsAssemblySeatsSuffix: string;
+    demographicsAssemblyPartyBjp: string;
+    demographicsAssemblyPartyShs: string;
+    demographicsAssemblyPartyNcp: string;
+    demographicsAssemblyPartyInc: string;
+    demographicsAssemblyPartyOther: string;
+    demographicsChartTitle: string;
+    demographicsIndicators: readonly {
+      label: string;
+      value: number;
+      max: number;
+      suffix: string;
+      color: string;
+    }[];
+    demographicsAiTitle: string;
+    demographicsAiBadge: string;
+    demographicsBriefKicker: string;
+    demographicsAiSections: {
+      overview: string;
+      peopleAge: string;
+      faithDiversity: string;
+      politicalLandscape: string;
+      strategicPriorities: string;
+    };
+    demographicsAiLoading: string;
+    demographicsAiUnavailable: string;
+    demographicsAiQuotaError: string;
+    demographicsAiNetworkError: string;
+    demographicsAiRefresh: string;
+    demographicsAiPartyHistoryLink: string;
+    demographicsAiPartyHistoryLinkState: string;
+    partyHistoryAiIntro: string;
+    partyHistoryAiLoading: string;
+    partyHistoryAiUnavailable: string;
+    partyHistoryAiQuotaError: string;
+    partyHistoryAiNetworkError: string;
+    partyHistoryAiRefresh: string;
+    partyHistorySectionEmpty: string;
+    partyHistoryBackToDemographics: string;
+    partyHistoryPopulation: string;
+    partyHistorySeats: string;
+    partyHistoryCensusNote: string;
+    partyHistoryCensus2011Only: string;
+    partyHistoryDistrictCensusNote: string;
+    partyHistorySeatsTitle: string;
+    partyHistoryReligionTitle: string;
+    partyHistoryTrendTitle: string;
+    partyHistoryTrendTitleForYear: string;
+    partyHistoryTrendNote: string;
+    partyHistoryAcUnavailable: string;
+    partyHistoryDistrictSeatsMissing: string;
+    partyHistorySourceSeats: string;
+    partyHistorySourceCensus: string;
+    partyHistoryPartySsut: string;
+    partyHistoryPartyNcpsp: string;
+    partyHistoryJourneyCta: string;
+    partyHistoryJourneyTitle: string;
+    partyHistoryJourneyClose: string;
+    partyHistoryJourneyPlay: string;
+    partyHistoryJourneyPause: string;
+    partyHistoryJourneyReplay: string;
+    partyHistoryJourneyPrev: string;
+    partyHistoryJourneyNext: string;
+    partyHistoryJourneyProgress: string;
+    partyHistoryJourneyMilestone: string;
+    partyHistoryJourneySeats: string;
+    partyHistoryAiSections: {
+      history: string;
+      current: string;
+      future: string;
+    };
+    topicsStand: readonly { topic: string; stand: string }[];
+    historyTimeline: readonly { year: string; event: string }[];
+    oppositionLeaders: readonly { name: string; topic: string }[];
+    meetingBrief: string;
+    meetingAgenda: readonly string[];
+    placeholderNote: string;
+  };
 };
 
 const draftStatesEn: ViewCopy["draftStates"] = {
@@ -428,17 +602,242 @@ export const viewEn: ViewCopy = {
   latestNewsTitle: "Latest news",
   guestLandingHint: "Use Login above with your issued desk account to open the brief, trends, and news desk.",
   guestReport: {
-    eyebrow: "BJP Digital Intelligence Cell",
-    title: ["Digital", "Intelligence", "Cell"],
-    lede: "Same-day briefs, topic trends, and news tone — grounded in attributable public evidence for invited desk staff.",
+    eyebrow: "Drishtikon-AI",
+    title: ["Maharashtra", "Political Leadership", "Intelligence"],
+    landingHeadline: "DRISHTIKON-AI",
+    landingTagline: "AI-POWERED POLITICAL STRATEGY PLATFORM FOR PARTY WORKERS",
+    lede: "Insights · Sentiment · Governance · Strategy — an AI-assisted workspace for party karyakartas and leadership.",
     stats: [
-      { value: "10", label: "Desk sections" },
+      { value: "8", label: "Intelligence modules" },
       { value: "3", label: "Languages" },
-      { value: "24h", label: "Evidence window" },
+      { value: "AI", label: "Evidence-guided" },
     ],
-    cardCaption: "Trending subjects · sample desk view",
+    cardCaption: "Leadership highlights · sample view",
   },
-  feedWaiting: "Public BJP news feed is updating",
+  workspaceTitle: "Leadership Intelligence Workspace",
+  workspaceLede: "Open any module from the top menu.",
+  workspaceTiles: {
+    topVoices: "My Leaders' Voice",
+    trending: "Top 10 Trending Sentiments",
+    manifesto: "My Government & Manifesto",
+    demographics: "My Demographics",
+    topics: "Topics & Party Stand",
+    history: "Party History",
+    opposition: "My Opposition",
+    meeting: "Meeting Preparation",
+  },
+  guestNav: {
+    home: "Home",
+    about: "About",
+    features: "Features",
+    contact: "Contact",
+  },
+  mahaNagar: {
+    manifestoSummary:
+      "AI-assisted summary of governance themes aligned to the party manifesto. Connect live data feeds for production percentages.",
+    manifestoLede: "AI-powered summary of governance, key schemes and manifesto progress",
+    manifestoAiTitle: "AI Summary",
+    manifestoAiBody: MANIFESTO_SUMMARY_BULLETS.en,
+    manifestoProgressLabel: "Manifesto Progress",
+    manifestoProgressOverall: "Overall progress",
+    manifestoAreas: [
+      "Infrastructure",
+      "Welfare & Social Schemes",
+      "Agriculture",
+      "Water & Irrigation",
+    ],
+    manifestoHint: "Open a priority area for live progress, party impact and the close-the-gap plan.",
+    manifestoAreasTitle: "Priority areas",
+    manifestoCurrentProgress: "Current progress",
+    manifestoPromises: "Sankalp Patra pledges",
+    manifestoDelivered: "What has moved",
+    manifestoGaps: "Still open",
+    manifestoBenefit: "If achieved — benefit",
+    manifestoRisk: "If delayed — party impact",
+    manifestoPlan: "Plan to close the gap",
+    manifestoCloseDetail: "Close",
+    manifestoOnTrack: "On track",
+    manifestoAtRisk: "At risk",
+    manifestoClosePlanTitle: "Plan to achieve everything by 2029",
+    manifestoClosePlan: [
+      "2026: phased Ladki Bahin hike, cabinet the farm-loan waiver, finish Jalyukt 2.0 then notify 3.0.",
+      "2027–28: first Marathwada grid pipes, soybean price window, and Shaktipeeth / Vadhavan ground-breaking.",
+      "2029: metro Phase-2 stretches and canal heads that booths can photograph — inaugurals and last-mile in the same cycle.",
+    ],
+    topVoicesLede: "Key leaders and their latest public statements",
+    topVoicesAiTitle: "AI Summary",
+    topVoicesFilterLabel: "Statement window",
+    topVoicesFilterToday: "Today",
+    topVoicesFilterWeek: "This week",
+    topVoicesFilterLastWeek: "Last week",
+    topVoicesPrev: "Previous",
+    topVoicesNext: "Next",
+    topVoicesPage: "Page {page} of {pages}",
+    topVoicesEmpty: "No party voices in this window.",
+    topVoicesOpenWiki: "Open Wikipedia profile",
+    topVoicesOpenArticle: "Open news report",
+    topVoicesStatStatements: "Statements",
+    topVoicesStatLeaders: "Leaders tracked",
+    topVoicesStatShowing: "On screen",
+    topVoicesStatPage: "Page",
+    topVoicesLoading: "Loading latest statements from news feeds…",
+    topVoicesFetchError: "Could not load party voices from news feeds. Try refresh.",
+    topVoicesRefresh: "Refresh voices",
+    topVoicesAiLoading: "Generating summary from today’s statements…",
+    topVoicesAiUnavailable: "Sign in and configure OpenAI to stream the AI summary.",
+    topVoicesAiQuotaError: "OpenAI quota exceeded. Try again later.",
+    topVoicesAiNetworkError: "Network error while generating the summary.",
+    demographicsLede:
+      "Headline stats from desk Maharashtra data (population projection, Census 2011 literacy, GSDP advance estimate 2024-25). Religion chart uses Census 2011 C-01 counts.",
+    demographicsStatLabels: [
+      "Population",
+      "Urban",
+      "Rural",
+      "Literacy",
+      "Unemployment",
+      "GSDP",
+    ],
+    demographicsMapCaption: "Maharashtra — district population estimate 2026 (lakh / crore)",
+    demographicsMapHoverHint: "Lower population → higher",
+    demographicsMapDistrictHint:
+      "Hover to preview · Click a district to lock it, then pick an assembly constituency",
+    demographicsMapDistrictSelected: "Selected",
+    demographicsAssemblyListTitle: "Assembly constituencies",
+    demographicsAssemblyListHint: "Tap a seat for more details",
+    demographicsAssemblyClear: "Back",
+    demographicsAssemblyMla: "MLA (2024)",
+    demographicsAssemblyVotes: "Votes",
+    demographicsAssemblyMargin: "Margin",
+    demographicsAssemblyReservedSc: "SC",
+    demographicsAssemblyReservedSt: "ST",
+    demographicsLakhSuffix: "Lakh",
+    demographicsCroreSuffix: "Crore",
+    demographicsReligionTitle: "Religion-wise population",
+    demographicsReligionSource: "Census of India 2011, Table C-01 (actual headcounts)",
+    religionCensusPalgharNote:
+      "Palghar was created in 2014 from Thane. Census 2011 has no Palghar district row, so religion headcounts are not shown.",
+    demographicsStateLabel: "Maharashtra (state)",
+    demographicsAgeTitle: "Age structure",
+    demographicsAgeYouth: "Youth (0–29)",
+    demographicsAgeMiddle: "Middle age (30–59)",
+    demographicsAgeSenior: "Senior (60+)",
+    demographicsPopBreakdownTitle: "State population snapshot",
+    demographicsPopBreakdown: [
+      { label: "Total", value: "12.93 Crore" },
+      { label: "Male", value: "6.73 Crore" },
+      { label: "Female", value: "6.20 Crore" },
+      { label: "Rural", value: "6.55 Crore" },
+      { label: "Urban", value: "6.38 Crore" },
+    ],
+    demographicsTopDistrictsTitle: "Top 5 districts by estimated population",
+    demographicsAssemblySeatsTitle: "Vidhan Sabha seats (2024)",
+    demographicsAssemblySource: "Maharashtra Assembly election · ECI results (288 seats)",
+    demographicsAssemblySeatsSuffix: "seats",
+    demographicsAssemblyPartyBjp: "BJP",
+    demographicsAssemblyPartyShs: "Shiv Sena",
+    demographicsAssemblyPartyNcp: "NCP",
+    demographicsAssemblyPartyInc: "Congress",
+    demographicsAssemblyPartyOther: "Others",
+    demographicsChartTitle: "Key indicators",
+    demographicsIndicators: [
+      { label: "Urban", value: 45.2, max: 100, suffix: "%", color: "#f47721" },
+      { label: "Rural", value: 54.8, max: 100, suffix: "%", color: "#138808" },
+      { label: "Literacy", value: 82.3, max: 100, suffix: "%", color: "#1c3d6e" },
+      { label: "Unemployment", value: 6.5, max: 100, suffix: "%", color: "#c2410c" },
+    ],
+    demographicsAiTitle: "AI Generated Summary",
+    demographicsAiBadge: "Drishtikon-AI",
+    demographicsBriefKicker: "Desk note",
+    demographicsAiSections: {
+      overview: "Overview",
+      peopleAge: "People & Age",
+      faithDiversity: "Faith & Diversity",
+      politicalLandscape: "Political Landscape",
+      strategicPriorities: "Strategic Priorities",
+    },
+    demographicsAiLoading: "Generating summary from live demographics data…",
+    demographicsAiUnavailable:
+      "Sign in and configure OpenAI (VITE_OPENAI_API_KEY in dev, or the desk OpenAI proxy in production) to enable AI summaries.",
+    demographicsAiQuotaError: "OpenAI quota exceeded. Try again later.",
+    demographicsAiNetworkError: "Could not reach the AI service. Check your connection and retry.",
+    demographicsAiRefresh: "Refresh summary",
+    demographicsAiPartyHistoryLink: "Open party history — {scope}",
+    demographicsAiPartyHistoryLinkState: "Open party history (Maharashtra)",
+    partyHistoryAiIntro:
+      "ECI Vidhan Sabha results and Census of India figures by year. AI brief covers history, the current year, and suggested improvements.",
+    partyHistoryAiLoading: "Preparing party history brief…",
+    partyHistoryAiUnavailable:
+      "Sign in and enable the desk AI connection to load this party history brief.",
+    partyHistoryAiQuotaError: "OpenAI quota exceeded. Try again later.",
+    partyHistoryAiNetworkError: "Could not load the AI brief. Retry in a moment.",
+    partyHistoryAiRefresh: "Regenerate brief",
+    partyHistorySectionEmpty: "This section did not finish loading. Tap Regenerate brief.",
+    partyHistoryBackToDemographics: "Back to My Demographics",
+    partyHistoryPopulation: "Population",
+    partyHistorySeats: "Vidhan Sabha seats",
+    partyHistoryCensusNote:
+      "No census in {year}. Population and religion are interpolated between Census {from} and Census {to}.",
+    partyHistoryCensus2011Only:
+      "No census after 2011. {year} population and religion are projected from the Census {from}–{to} trend.",
+    partyHistoryDistrictCensusNote:
+      "Religion for {year} is this district’s Census 2011 C-01 headcount scaled by Maharashtra census change ({from}–{to}). Seats are this district’s Vidhan Sabha results for {year}.",
+    partyHistorySeatsTitle: "Vidhan Sabha seats",
+    partyHistoryReligionTitle: "Religion",
+    partyHistoryTrendTitle: "Seat count over the years",
+    partyHistoryTrendTitleForYear: "Seat count for the year {year}",
+    partyHistoryTrendNote: "Each row is one party. Taller bar = more seats that year. Highlight is the year you picked.",
+    partyHistoryAcUnavailable:
+      "Constituency winners for {year} are not in this dataset. Pick 2024 to see this district’s seats.",
+    partyHistoryDistrictSeatsMissing:
+      "No district-wise seat tally for {year} is in this dataset.",
+    partyHistorySourceSeats:
+      "Seats: ECI 2024 ACs; earlier years Wikipedia constituency tables rolled up by district",
+    partyHistorySourceCensus:
+      "Population & religion: Census of India 1961–2011 (C-01); election years interpolated between censuses",
+    partyHistoryPartySsut: "SS UBT",
+    partyHistoryPartyNcpsp: "NCP SP",
+    partyHistoryJourneyCta: "Journey",
+    partyHistoryJourneyTitle: "BJP's Journey in Maharashtra",
+    partyHistoryJourneyClose: "Close",
+    partyHistoryJourneyPlay: "Play",
+    partyHistoryJourneyPause: "Pause",
+    partyHistoryJourneyReplay: "Replay",
+    partyHistoryJourneyPrev: "Previous",
+    partyHistoryJourneyNext: "Next",
+    partyHistoryJourneyProgress: "{n} of {total}",
+    partyHistoryJourneyMilestone: "Milestone",
+    partyHistoryJourneySeats: "BJP: {n} seats",
+    partyHistoryAiSections: {
+      history: "History",
+      current: "Current",
+      future: "Improvements for the future",
+    },
+    topicsStand: [
+      { topic: "Reservation policy", stand: "Affirmative action within constitutional framework." },
+      { topic: "Farmers & MSP", stand: "Stable incomes via procurement and infrastructure." },
+      { topic: "Economic growth", stand: "Investment, jobs, and ease of doing business." },
+    ],
+    historyTimeline: [
+      { year: "1951", event: "Formation of Bharatiya Jana Sangh." },
+      { year: "1980", event: "BJP founded." },
+      { year: "2014", event: "National majority under Narendra Modi." },
+      { year: "2024", event: "Continued focus on Viksit Bharat." },
+    ],
+    oppositionLeaders: [
+      { name: "Rahul Gandhi", topic: "Latest discussion themes from opposition coverage." },
+      { name: "Uddhav Thackeray", topic: "State alliance and urban issues." },
+      { name: "Sharad Pawar", topic: "Coalition positioning in Maharashtra." },
+    ],
+    meetingBrief:
+      "AI-assisted briefing for upcoming reviews (sample). Generate a full brief when calendar and evidence feeds are connected.",
+    meetingAgenda: [
+      "State development review · sample slot",
+      "Infrastructure project status",
+      "Public feedback & media tone",
+    ],
+    placeholderNote: "Illustrative MahaNagar layout — wire live data in production.",
+  },
+  feedWaiting: "Public news feed is updating",
   feedFetchFail:
     "Could not reach the news feed. Run the desk with npm run dev (port 5173) so the RSS proxy works, then use Refresh feed.",
   feedEmptyHint: "No stories matched the feed filters. Try Refresh feed or switch language.",
@@ -449,10 +848,10 @@ export const viewEn: ViewCopy = {
   newsEmbedBlockedBody:
     "This publisher blocks embedded views and could not be mirrored on the desk. Open the article in a reader window or the original site.",
   heroBadge: "BJP",
-  introWelcome: "Welcome to BJP Digital Intelligence Cell",
-  heroTitleLead: "Digital intelligence cell",
-  heroTitleAccent: "for same-day",
-  heroTitleTail: "public evidence.",
+  introWelcome: "Welcome to Drishtikon-AI",
+  heroTitleLead: "Maharashtra Political Leadership",
+  heroTitleAccent: "Intelligence",
+  heroTitleTail: "Platform",
   heroCtaPrimary: "Open morning brief",
   heroCtaSecondary: "Open archive",
   newsScrollPause: "Click to pause · scroll when paused",
@@ -536,8 +935,8 @@ export const viewEn: ViewCopy = {
   adminDigestPending: "Morning pack not sent yet",
   adminAlertNone: "No crossing alert",
   guideTitle: "How to brief this desk",
-  developingTitle: "Not in this release",
-  developingBody: "Use Brief, Trends, or News tone for operational views.",
+  developingTitle: "Under development",
+  developingBody: "",
   guideSteps: [
     ["Show the trend", "Coastal port share across two weeks and the point change.", 1],
     [
@@ -763,15 +1162,227 @@ export const viewHi: ViewCopy = {
   guestReport: {
     eyebrow: "भाजपा डिजिटल इंटेलिजेंस सेल",
     title: ["डिजिटल", "इंटेलिजेंस", "सेल"],
+    landingHeadline: "DRISHTIKON-AI",
+    landingTagline:
+      "पार्टी कार्यकर्ताओं के लिए एआई-संचालित राजनीतिक रणनीति मंच",
     lede: "उसी दिन का संक्षिप्त, विषय प्रवृत्ति और अखबारों का रुख — आमंत्रित डेस्क के लिए सार्वजनिक साक्ष्य पर।",
     stats: [
       { value: "१०", label: "डेस्क अनुभाग" },
       { value: "३", label: "भाषाएँ" },
       { value: "२४ घंटे", label: "साक्ष्य विंडो" },
     ],
-    cardCaption: "चर्चित विषय · नमूना डेस्क दृश्य",
+    cardCaption: "नेतृत्व झलक · नमूना दृश्य",
   },
-  feedWaiting: "भाजपा की सार्वजनिक खबरें आ रही हैं",
+  workspaceTitle: "नेतृत्व इंटेलिजेंस कार्यस्थान",
+  workspaceLede: "मॉड्यूल चुनें — सभी अनुभाग ऊपर मेनू में हैं।",
+  workspaceTiles: {
+    topVoices: "मेरे नेताओं की आवाज़",
+    trending: "शीर्ष १० प्रचलित भावनाएँ",
+    manifesto: "मेरी सरकार व घोषणापत्र",
+    demographics: "मेरी जनसांख्यिकी",
+    topics: "विषय व पार्टी रुख",
+    history: "पार्टी इतिहास",
+    opposition: "मेरा विपक्ष",
+    meeting: "बैठक की तैयारी",
+  },
+  guestNav: {
+    home: "होम",
+    about: "परिचय",
+    features: "विशेषताएँ",
+    contact: "संपर्क",
+  },
+  mahaNagar: {
+    manifestoSummary: "घोषणापत्र से जुड़े शासन विषयों का AI सारांश (नमूना)।",
+    manifestoLede: "शासन, प्रमुख योजनाओं और घोषणापत्र प्रगति का एआई सारांश",
+    manifestoAiTitle: "एआई सारांश",
+    manifestoAiBody: MANIFESTO_SUMMARY_BULLETS.hi,
+    manifestoProgressLabel: "घोषणापत्र प्रगति",
+    manifestoProgressOverall: "समग्र प्रगति",
+    manifestoAreas: ["अवसंरचना", "कल्याण व सामाजिक योजनाएँ", "कृषि", "जल व सिंचाई"],
+    manifestoHint: "लाइव प्रगति, दलीय प्रभाव और अंतर-पूर्ति योजना के लिए प्राथमिकता क्षेत्र खोलें।",
+    manifestoAreasTitle: "प्राथमिकता क्षेत्र",
+    manifestoCurrentProgress: "वर्तमान प्रगति",
+    manifestoPromises: "संकल्प पत्र के वचन",
+    manifestoDelivered: "जो आगे बढ़ा",
+    manifestoGaps: "अभी खुला",
+    manifestoBenefit: "यदि पूरा हुआ — लाभ",
+    manifestoRisk: "यदि देरी हुई — दलीय प्रभाव",
+    manifestoPlan: "अंतर पटने की योजना",
+    manifestoCloseDetail: "बंद करें",
+    manifestoOnTrack: "पटरी पर",
+    manifestoAtRisk: "जोखिम में",
+    manifestoClosePlanTitle: "2029 तक सब पूरा करने की योजना",
+    manifestoClosePlan: [
+      "2026: लाडकी बहीण की चरणबद्ध वृद्धि, कृषि ऋण माफी का मंत्रिमंडल, जलयुक्त 2.0 पूरा कर 3.0 अधिसूचना।",
+      "2027–28: मराठवाड़ा ग्रिड के पहले पाइप, सोयाबीन मूल्य खिड़की, शक्तिपीठ/वाधवन शिलान्यास।",
+      "2029: मेट्रो चरण-2 और नहर सिर जिन्हें बूथ फोटो कर सकें — उद्घाटन और अंतिम मील एक ही चक्र में।",
+    ],
+    topVoicesLede: "प्रमुख नेता और उनके ताज़ा सार्वजनिक बयान",
+    topVoicesAiTitle: "एआई सारांश",
+    topVoicesFilterLabel: "बयान अवधि",
+    topVoicesFilterToday: "आज",
+    topVoicesFilterWeek: "इस सप्ताह",
+    topVoicesFilterLastWeek: "पिछला सप्ताह",
+    topVoicesPrev: "पिछला",
+    topVoicesNext: "अगला",
+    topVoicesPage: "पृष्ठ {page} / {pages}",
+    topVoicesEmpty: "इस अवधि में कोई पार्टी आवाज़ नहीं।",
+    topVoicesOpenWiki: "विकिपीडिया प्रोफ़ाइल खोलें",
+    topVoicesOpenArticle: "समाचार रिपोर्ट खोलें",
+    topVoicesStatStatements: "बयान",
+    topVoicesStatLeaders: "नेता",
+    topVoicesStatShowing: "स्क्रीन पर",
+    topVoicesStatPage: "पृष्ठ",
+    topVoicesLoading: "समाचार फ़ीड से ताज़े बयान लोड हो रहे हैं…",
+    topVoicesFetchError: "समाचार फ़ीड से आवाज़ें लोड नहीं हुईं। पुनः प्रयास करें।",
+    topVoicesRefresh: "आवाज़ें ताज़ा करें",
+    topVoicesAiLoading: "आज के बयानों से सारांश तैयार हो रहा है…",
+    topVoicesAiUnavailable: "एआई सारांश के लिए साइन इन करें और OpenAI कॉन्फ़िगर करें।",
+    topVoicesAiQuotaError: "OpenAI कोटा समाप्त। बाद में प्रयास करें।",
+    topVoicesAiNetworkError: "सारांश बनाते समय नेटवर्क त्रुटि।",
+    demographicsLede: "महाराष्ट्र एक नज़र में — उत्पादन में लाइव आँकड़े जोड़ें।",
+    demographicsStatLabels: [
+      "जनसंख्या",
+      "शहरी",
+      "ग्रामीण",
+      "साक्षरता",
+      "बेरोज़गारी",
+      "जीएसडीपी",
+    ],
+    demographicsMapCaption: "महाराष्ट्र — ज़िला अनुमानित जनसंख्या 2026 (लाख / करोड़)",
+    demographicsMapHoverHint: "कम जनसंख्या → अधिक",
+    demographicsMapDistrictHint:
+      "झलक के लिए होवर करें · ज़िला लॉक करें, फिर विधानसभा सीट चुनें",
+    demographicsMapDistrictSelected: "चुना हुआ",
+    demographicsAssemblyListTitle: "विधानसभा क्षेत्र",
+    demographicsAssemblyListHint: "अधिक विवरण के लिए सीट चुनें",
+    demographicsAssemblyClear: "वापस",
+    demographicsAssemblyMla: "विधायक (2024)",
+    demographicsAssemblyVotes: "मत",
+    demographicsAssemblyMargin: "अंतर",
+    demographicsAssemblyReservedSc: "अनुसूचित जाति",
+    demographicsAssemblyReservedSt: "अनुसूचित जनजाति",
+    demographicsLakhSuffix: "लाख",
+    demographicsCroreSuffix: "करोड़",
+    demographicsReligionTitle: "धर्मानुसार जनसंख्या",
+    demographicsReligionSource: "भारत की जनगणना 2011, सारणी C-01 (वास्तविक संख्या)",
+    religionCensusPalgharNote:
+      "पालघर 2014 में ठाणे से बना। जनगणना 2011 में पालघर ज़िला पंक्ति नहीं है, इसलिए धर्म की संख्या नहीं दिखाई गई है।",
+    demographicsStateLabel: "महाराष्ट्र (राज्य)",
+    demographicsAgeTitle: "आयु संरचना",
+    demographicsAgeYouth: "युवा (0–29)",
+    demographicsAgeMiddle: "मध्यम आयु (30–59)",
+    demographicsAgeSenior: "वरिष्ठ (60+)",
+    demographicsPopBreakdownTitle: "राज्य जनसंख्या सारांश",
+    demographicsPopBreakdown: [
+      { label: "कुल", value: "12.93 करोड़" },
+      { label: "पुरुष", value: "6.73 करोड़" },
+      { label: "महिला", value: "6.20 करोड़" },
+      { label: "ग्रामीण", value: "6.55 करोड़" },
+      { label: "शहरी", value: "6.38 करोड़" },
+    ],
+    demographicsTopDistrictsTitle: "अनुमानित जनसंख्या के शीर्ष 5 ज़िले",
+    demographicsAssemblySeatsTitle: "विधानसभा सीटें (2024)",
+    demographicsAssemblySource: "महाराष्ट्र विधानसभा चुनाव · ECI परिणाम (288 सीटें)",
+    demographicsAssemblySeatsSuffix: "सीटें",
+    demographicsAssemblyPartyBjp: "भाजपा",
+    demographicsAssemblyPartyShs: "शिव सेना",
+    demographicsAssemblyPartyNcp: "राष्ट्रवादी कांग्रेस",
+    demographicsAssemblyPartyInc: "कांग्रेस",
+    demographicsAssemblyPartyOther: "अन्य",
+    demographicsChartTitle: "मुख्य संकेतक",
+    demographicsIndicators: [
+      { label: "शहरी", value: 45.2, max: 100, suffix: "%", color: "#f47721" },
+      { label: "ग्रामीण", value: 54.8, max: 100, suffix: "%", color: "#138808" },
+      { label: "साक्षरता", value: 82.3, max: 100, suffix: "%", color: "#1c3d6e" },
+      { label: "बेरोज़गारी", value: 6.5, max: 100, suffix: "%", color: "#c2410c" },
+    ],
+    demographicsAiTitle: "AI जनित सारांश",
+    demographicsAiBadge: "दृष्टीकोण-AI",
+    demographicsBriefKicker: "डेस्क नोट",
+    demographicsAiSections: {
+      overview: "सारांश",
+      peopleAge: "जनसंख्या व आयु",
+      faithDiversity: "धर्म व विविधता",
+      politicalLandscape: "राजनीतिक परिदृश्य",
+      strategicPriorities: "रणनीतिक प्राथमिकताएँ",
+    },
+    demographicsAiLoading: "जनसांख्यिकी आँकड़ों से सारांश तैयार हो रहा है…",
+    demographicsAiUnavailable:
+      "AI सारांश के लिए साइन इन करें और OpenAI कनेक्शन सक्षम करें (dev में VITE_OPENAI_API_KEY या प्रॉडक्शन में desk OpenAI proxy)।",
+    demographicsAiQuotaError: "OpenAI कोटा समाप्त। बाद में पुनः प्रयास करें।",
+    demographicsAiNetworkError: "AI सेवा तक पहुँच नहीं हो सकी। कनेक्शन जाँचें।",
+    demographicsAiRefresh: "सारांश रीफ़्रेश करें",
+    demographicsAiPartyHistoryLink: "पार्टी इतिहास खोलें — {scope}",
+    demographicsAiPartyHistoryLinkState: "पार्टी इतिहास खोलें (महाराष्ट्र)",
+    partyHistoryAiIntro:
+      "ECI विधानसभा परिणाम और जनगणना आँकड़े वर्षवार। AI ब्रीफ: इतिहास, वर्तमान, और भविष्य के सुधार।",
+    partyHistoryAiLoading: "पार्टी इतिहास ब्रीफ तैयार हो रही है…",
+    partyHistoryAiUnavailable: "AI ब्रीफ के लिए साइन इन करें और desk AI कनेक्शन सक्षम करें।",
+    partyHistoryAiQuotaError: "OpenAI कोटा समाप्त। बाद में पुनः प्रयास करें।",
+    partyHistoryAiNetworkError: "AI ब्रीफ लोड नहीं हो सकी। कुछ देर बाद पुनः प्रयास करें।",
+    partyHistoryAiRefresh: "ब्रीफ दोबारा बनाएँ",
+    partyHistorySectionEmpty: "यह खंड पूरा नहीं आया। ब्रीफ दोबारा बनाएँ पर टैप करें।",
+    partyHistoryBackToDemographics: "मेरी जनसांख्यिकी पर वापस",
+    partyHistoryPopulation: "जनसंख्या",
+    partyHistorySeats: "विधानसभा सीटें",
+    partyHistoryCensusNote:
+      "{year} में जनगणना नहीं हुई। जनसंख्या और धर्म जनगणना {from} और {to} के बीच अंतर्वेशित हैं।",
+    partyHistoryCensus2011Only:
+      "2011 के बाद कोई जनगणना नहीं हुई। {year} की जनसंख्या और धर्म जनगणना {from}–{to} के रुझान से अनुमानित हैं।",
+    partyHistoryDistrictCensusNote:
+      "{year} का धर्म इस ज़िले की जनगणना 2011 C-01 संख्या है, महाराष्ट्र जनगणना परिवर्तन ({from}–{to}) से समायोजित। सीटें इस ज़िले की {year} विधानसभा हैं।",
+    partyHistorySeatsTitle: "विधानसभा सीटें",
+    partyHistoryReligionTitle: "धर्म",
+    partyHistoryTrendTitle: "वर्षों में सीटों का रुझान",
+    partyHistoryTrendTitleForYear: "वर्ष {year} की सीट संख्या",
+    partyHistoryTrendNote: "हर पंक्ति एक पार्टी है। ऊँची पट्टी = उस वर्ष अधिक सीटें। हाइलाइट चुना हुआ वर्ष है।",
+    partyHistoryAcUnavailable:
+      "{year} के क्षेत्र-स्तरीय विजेता इस डेटासेट में नहीं हैं। इस ज़िले की सीटें देखने के लिए 2024 चुनें।",
+    partyHistoryDistrictSeatsMissing: "{year} की ज़िला-वार सीट संख्या इस डेटासेट में नहीं है।",
+    partyHistorySourceSeats:
+      "सीटें: ECI 2024 क्षेत्र; पहले के वर्ष विकिपीडिया क्षेत्र-तालिका से ज़िले के अनुसार",
+    partyHistorySourceCensus:
+      "जनसंख्या व धर्म: भारत की जनगणना 1961–2011 (C-01); चुनाव वर्षों का अंतर्वेशन जनगणनाओं के बीच",
+    partyHistoryPartySsut: "SS UBT",
+    partyHistoryPartyNcpsp: "NCP SP",
+    partyHistoryJourneyCta: "यात्रा",
+    partyHistoryJourneyTitle: "महाराष्ट्र में भाजपा की यात्रा",
+    partyHistoryJourneyClose: "बंद करें",
+    partyHistoryJourneyPlay: "चलाएँ",
+    partyHistoryJourneyPause: "विराम",
+    partyHistoryJourneyReplay: "फिर चलाएँ",
+    partyHistoryJourneyPrev: "पिछला",
+    partyHistoryJourneyNext: "अगला",
+    partyHistoryJourneyProgress: "{n} / {total}",
+    partyHistoryJourneyMilestone: "मील का पत्थर",
+    partyHistoryJourneySeats: "भाजपा: {n} सीटें",
+    partyHistoryAiSections: {
+      history: "इतिहास",
+      current: "वर्तमान",
+      future: "भविष्य के सुधार",
+    },
+    topicsStand: [
+      { topic: "आरक्षण", stand: "संवैधानिक ढाँचे में सकारात्मक कार्रवाई।" },
+      { topic: "किसान व एमएसपी", stand: "खरीद व अवसंरचना से स्थिर आय।" },
+      { topic: "आर्थिक विकास", stand: "निवेश, रोज़गार, सुगम व्यापार।" },
+    ],
+    historyTimeline: [
+      { year: "१९५१", event: "भारतीय जन संघ का गठन।" },
+      { year: "१९८०", event: "भाजपा की स्थापना।" },
+      { year: "२०१४", event: "नरेंद्र मोदी के नेतृत्व में बहुमत।" },
+      { year: "२०२४", event: "विकसित भारत पर निरंतर ध्यान।" },
+    ],
+    oppositionLeaders: [
+      { name: "राहुल गांधी", topic: "विपक्षी कवरेज से चर्चा के विषय।" },
+      { name: "उद्धव ठाकरे", topic: "राज्य गठबंधन व शहरी मुद्दे।" },
+      { name: "शरद पवार", topic: "महाराष्ट्र में गठबंधन स्थिति।" },
+    ],
+    meetingBrief: "आगामी समीक्षा के लिए AI ब्रीफिंग (नमूना)।",
+    meetingAgenda: ["राज्य विकास समीक्षा", "अवसंरचना परियोजना स्थिति", "जनप्रतिक्रिया व मीडिया सूर"],
+    placeholderNote: "महानगर लेआउट का नमूना — उत्पादन में लाइव डेटा जोड़ें।",
+  },
+  feedWaiting: "सार्वजनिक खबर फ़ीड अपडेट हो रही है",
   feedFetchFail:
     "खबर फ़ीड नहीं खुली। RSS प्रॉक्सी के लिए npm run dev (पोर्ट 5173) चलाएँ, फिर फ़ीड रीफ़्रेश करें।",
   feedEmptyHint: "फ़िल्टर से कोई खबर नहीं मिली। रीफ़्रेश करें या भाषा बदलें।",
@@ -782,8 +1393,8 @@ export const viewHi: ViewCopy = {
   newsEmbedBlockedBody:
     "यह प्रकाशक एम्बेड नहीं करने देता और डेस्क पर मिरर नहीं हो सका। रीडर विंडो या मूल साइट में खोलें।",
   heroBadge: "भाजपा",
-  introWelcome: "भाजपा डिजिटल इंटेलिजेंस सेल में आपका स्वागत है",
-  heroTitleLead: "डिजिटल इंटेलिजेंस सेल",
+  introWelcome: "दृष्टीकोण-AI में आपका स्वागत है",
+  heroTitleLead: "दृष्टीकोण-AI",
   heroTitleAccent: "उसी दिन के",
   heroTitleTail: "सार्वजनिक साक्ष्य के लिए।",
   heroCtaPrimary: "प्रातः संक्षिप्त खोलें",
@@ -868,8 +1479,8 @@ export const viewHi: ViewCopy = {
   adminDigestPending: "सुबह का पैक अभी नहीं गया",
   adminAlertNone: "कोई क्रॉसिंग अलर्ट नहीं",
   guideTitle: "इस डेस्क पर ब्रीफ़ कैसे दें",
-  developingTitle: "इस रिलीज़ में नहीं",
-  developingBody: "संचालन के लिए संक्षिप्त, प्रवृत्ति या अखबारों का रुख खोलें।",
+  developingTitle: "विकास के अधीन",
+  developingBody: "",
   geo: "क्षेत्र",
   topic: "विषय",
   event: "घटना",
@@ -1022,15 +1633,227 @@ export const viewMr: ViewCopy = {
   guestReport: {
     eyebrow: "भाजपा डिजिटल इंटेलिजन्स सेल",
     title: ["डिजिटल", "इंटेलिजन्स", "सेल"],
+    landingHeadline: "DRISHTIKON-AI",
+    landingTagline:
+      "पक्ष कार्यकर्त्यांसाठी एआय-चालित राजकीय धोरण व्यासपीठ",
     lede: "त्याच दिवशीचा आढावा, विषय कल आणि बातम्यांचा सूर — आमंत्रित डेस्कसाठी सार्वजनिक पुराव्यावर.",
     stats: [
       { value: "१०", label: "डेस्क विभाग" },
       { value: "३", label: "भाषा" },
       { value: "२४ तास", label: "पुरावा विंडो" },
     ],
-    cardCaption: "चर्चित विषय · नमुना डेस्क दृश्य",
+    cardCaption: "नेतृत्व झलक · नमुना दृश्य",
   },
-  feedWaiting: "भाजपच्या सार्वजनिक बातम्या येत आहेत",
+  workspaceTitle: "नेतृत्व इंटेलिजन्स कार्यस्थान",
+  workspaceLede: "मॉड्यूल निवडा — सर्व विभाग वरच्या मेनूत आहेत.",
+  workspaceTiles: {
+    topVoices: "माझ्या नेत्यांचा आवाज",
+    trending: "शीर्ष १० ट्रेंडिंग भावना",
+    manifesto: "माझे सरकार व जाहीरनामे",
+    demographics: "माझी लोकसंख्या",
+    topics: "विषय व पक्षाची भूमिका",
+    history: "पक्ष इतिहास",
+    opposition: "माझा विरोध",
+    meeting: "बैठक तयारी",
+  },
+  guestNav: {
+    home: "मुख्यपृष्ठ",
+    about: "माहिती",
+    features: "वैशिष्ट्ये",
+    contact: "संपर्क",
+  },
+  mahaNagar: {
+    manifestoSummary: "जाहीरनाम्याशी सुसंगत शासन विषयांचा AI सारांश (नमुना).",
+    manifestoLede: "शासन, प्रमुख योजना आणि जाहीरनामा प्रगतीचा एआय सारांश",
+    manifestoAiTitle: "एआय सारांश",
+    manifestoAiBody: MANIFESTO_SUMMARY_BULLETS.mr,
+    manifestoProgressLabel: "जाहीरनामा प्रगती",
+    manifestoProgressOverall: "एकूण प्रगती",
+    manifestoAreas: ["पायाभूत सोयी", "कल्याण व सामाजिक योजना", "शेती", "पाणी व सिंचन"],
+    manifestoHint: "थेट प्रगती, पक्षावरील परिणाम आणि अंतर भरण्याची योजना पाहण्यासाठी प्राधान्य क्षेत्र उघडा.",
+    manifestoAreasTitle: "प्राधान्य क्षेत्रे",
+    manifestoCurrentProgress: "सध्याची प्रगती",
+    manifestoPromises: "संकल्प पत्रातील वचनं",
+    manifestoDelivered: "काय पुढे गेले",
+    manifestoGaps: "अद्याप उघडे",
+    manifestoBenefit: "पूर्ण झाल्यास — लाभ",
+    manifestoRisk: "विलंब झाल्यास — पक्षावरील परिणाम",
+    manifestoPlan: "अंतर भरण्याची योजना",
+    manifestoCloseDetail: "बंद करा",
+    manifestoOnTrack: "मार्गावर",
+    manifestoAtRisk: "धोक्यात",
+    manifestoClosePlanTitle: "2029 पर्यंत सगळे पूर्ण करण्याची योजना",
+    manifestoClosePlan: [
+      "2026: लाडकी बहिणीची टप्प्याटप्प्याने वाढ, शेती कर्जमाफीचे मंत्रिमंडळ, जलयुक्त 2.0 पूर्ण करून 3.0 अधिसूचना.",
+      "2027–28: मराठवाडा ग्रिडचे पहिले पाइप, सोयाबीन किंमत खिडकी, शक्तीपीठ/वाधवन पायाभरणी.",
+      "2029: मेट्रो टप्पा-2 आणि कालव्याची सुरुवात जी बूथ फोटो काढू शकतील — उद्घाटन आणि शेवटचे मैल एकाच चक्रात.",
+    ],
+    topVoicesLede: "प्रमुख नेते आणि त्यांची ताजी सार्वजनिक विधाने",
+    topVoicesAiTitle: "एआय सारांश",
+    topVoicesFilterLabel: "विधान कालावधी",
+    topVoicesFilterToday: "आज",
+    topVoicesFilterWeek: "या आठवड्यात",
+    topVoicesFilterLastWeek: "मागील आठवडा",
+    topVoicesPrev: "मागील",
+    topVoicesNext: "पुढील",
+    topVoicesPage: "पृष्ठ {page} / {pages}",
+    topVoicesEmpty: "या कालावधीत पक्ष आवाज नाहीत.",
+    topVoicesOpenWiki: "विकिपीडिया प्रोफाइल उघडा",
+    topVoicesOpenArticle: "बातमी अहवाल उघडा",
+    topVoicesStatStatements: "विधाने",
+    topVoicesStatLeaders: "नेते",
+    topVoicesStatShowing: "स्क्रीनवर",
+    topVoicesStatPage: "पृष्ठ",
+    topVoicesLoading: "बातमी फीडवरून ताजी विधाने लोड होत आहेत…",
+    topVoicesFetchError: "बातमी फीडवरून आवाज लोड झाल्या नाहीत. पुन्हा प्रयत्न करा.",
+    topVoicesRefresh: "आवाज ताज्या करा",
+    topVoicesAiLoading: "आजच्या विधानांवरून सारांश तयार होत आहे…",
+    topVoicesAiUnavailable: "एआय सारांशासाठी साइन इन करा आणि OpenAI सेट करा.",
+    topVoicesAiQuotaError: "OpenAI कोटा संपला. नंतर प्रयत्न करा.",
+    topVoicesAiNetworkError: "सारांश करताना नेटवर्क त्रुटी.",
+    demographicsLede: "महाराष्ट्र एक दृष्टीक्षेपात — प्रोडक्शनमध्ये लाइव आकडे जोडा.",
+    demographicsStatLabels: [
+      "लोकसंख्या",
+      "शहरी",
+      "ग्रामीण",
+      "साक्षरता",
+      "बेरोजगारी",
+      "जीएसडीपी",
+    ],
+    demographicsMapCaption: "महाराष्ट्र — जिल्हा अंदाजित लोकसंख्या 2026 (लाख / कोटी)",
+    demographicsMapHoverHint: "कमी लोकसंख्या → जास्त",
+    demographicsMapDistrictHint:
+      "झलकासाठी होवर करा · जिल्हा लॉक करा, नंतर विधानसभा मतदारसंघ निवडा",
+    demographicsMapDistrictSelected: "निवडले",
+    demographicsAssemblyListTitle: "विधानसभा मतदारसंघ",
+    demographicsAssemblyListHint: "अधिक तपशीलासाठी जागा निवडा",
+    demographicsAssemblyClear: "परत",
+    demographicsAssemblyMla: "आमदार (2024)",
+    demographicsAssemblyVotes: "मते",
+    demographicsAssemblyMargin: "मार्जिन",
+    demographicsAssemblyReservedSc: "अनुसूचित जाती",
+    demographicsAssemblyReservedSt: "अनुसूचित जमाती",
+    demographicsLakhSuffix: "लाख",
+    demographicsCroreSuffix: "कोटी",
+    demographicsReligionTitle: "धर्मानुसार लोकसंख्या",
+    demographicsReligionSource: "भारताची जनगणना 2011, तक्ता C-01 (प्रत्यक्ष संख्या)",
+    religionCensusPalgharNote:
+      "पालघर 2014 मध्ये ठाण्यापासून तयार झाला. जनगणना 2011 मध्ये पालघर जिल्हा पंक्ती नाही, म्हणून धर्म संख्या दाखवलेल्या नाहीत.",
+    demographicsStateLabel: "महाराष्ट्र (राज्य)",
+    demographicsAgeTitle: "वयोमान रचना",
+    demographicsAgeYouth: "तरुण (0–29)",
+    demographicsAgeMiddle: "मध्यम वय (30–59)",
+    demographicsAgeSenior: "ज्येष्ठ (60+)",
+    demographicsPopBreakdownTitle: "राज्य लोकसंख्या आढावा",
+    demographicsPopBreakdown: [
+      { label: "एकूण", value: "12.93 कोटी" },
+      { label: "पुरुष", value: "6.73 कोटी" },
+      { label: "स्त्री", value: "6.20 कोटी" },
+      { label: "ग्रामीण", value: "6.55 कोटी" },
+      { label: "शहरी", value: "6.38 कोटी" },
+    ],
+    demographicsTopDistrictsTitle: "अंदाजित लोकसंख्येनुसार पहिले 5 जिल्हे",
+    demographicsAssemblySeatsTitle: "विधानसभा जागा (2024)",
+    demographicsAssemblySource: "महाराष्ट्र विधानसभा निवडणूक · ECI निकाल (288 जागा)",
+    demographicsAssemblySeatsSuffix: "जागा",
+    demographicsAssemblyPartyBjp: "भाजपा",
+    demographicsAssemblyPartyShs: "शिवसेना",
+    demographicsAssemblyPartyNcp: "राष्ट्रवादी",
+    demographicsAssemblyPartyInc: "काँग्रेस",
+    demographicsAssemblyPartyOther: "इतर",
+    demographicsChartTitle: "मुख्य निर्देशक",
+    demographicsIndicators: [
+      { label: "शहरी", value: 45.2, max: 100, suffix: "%", color: "#f47721" },
+      { label: "ग्रामीण", value: 54.8, max: 100, suffix: "%", color: "#138808" },
+      { label: "साक्षरता", value: 82.3, max: 100, suffix: "%", color: "#1c3d6e" },
+      { label: "बेरोजगारी", value: 6.5, max: 100, suffix: "%", color: "#c2410c" },
+    ],
+    demographicsAiTitle: "AI निर्मित सारांश",
+    demographicsAiBadge: "दृष्टीकोण-AI",
+    demographicsBriefKicker: "डेस्क नोट",
+    demographicsAiSections: {
+      overview: "आढावा",
+      peopleAge: "लोक व वय",
+      faithDiversity: "धर्म व विविधता",
+      politicalLandscape: "राजकीय परिस्थिती",
+      strategicPriorities: "ध्येय प्राधान्ये",
+    },
+    demographicsAiLoading: "जनसांख्यिकी आकड्यांवरून सारांश तयार होत आहे…",
+    demographicsAiUnavailable:
+      "AI सारांशासाठी साइन इन करा आणि OpenAI कनेक्शन सक्षम करा (dev मध्ये VITE_OPENAI_API_KEY किंवा production मध्ये desk OpenAI proxy).",
+    demographicsAiQuotaError: "OpenAI कोटा संपला. नंतर पुन्हा प्रयत्न करा.",
+    demographicsAiNetworkError: "AI सेवेपर्यंत पोहोच होऊ शकली नाही. कनेक्शन तपासा.",
+    demographicsAiRefresh: "सारांश रिफ्रेश करा",
+    demographicsAiPartyHistoryLink: "पक्ष इतिहास उघडा — {scope}",
+    demographicsAiPartyHistoryLinkState: "पक्ष इतिहास उघडा (महाराष्ट्र)",
+    partyHistoryAiIntro:
+      "ECI विधानसभा निकाल आणि जनगणना आकडे वर्षनिहाय. AI ब्रीफ: इतिहास, सद्यस्थिती आणि भविष्यातील सुधारणा.",
+    partyHistoryAiLoading: "पक्ष इतिहास ब्रीफ तयार होत आहे…",
+    partyHistoryAiUnavailable: "AI ब्रीफसाठी साइन इन करा आणि desk AI कनेक्शन सक्षम करा.",
+    partyHistoryAiQuotaError: "OpenAI कोटा संपला. नंतर पुन्हा प्रयत्न करा.",
+    partyHistoryAiNetworkError: "AI ब्रीफ लोड होऊ शकली नाही. थोड्यावेळाने पुन्हा प्रयत्न करा.",
+    partyHistoryAiRefresh: "ब्रीफ पुन्हा तयार करा",
+    partyHistorySectionEmpty: "हा विभाग पूर्ण लोड झाला नाही. ब्रीफ पुन्हा तयार करा वर टॅप करा.",
+    partyHistoryBackToDemographics: "माझ्या जनसांख्यिकीवर परत",
+    partyHistoryPopulation: "लोकसंख्या",
+    partyHistorySeats: "विधानसभा जागा",
+    partyHistoryCensusNote:
+      "{year} मध्ये जनगणना झाली नाही. लोकसंख्या आणि धर्म जनगणना {from} आणि {to} दरम्यान अंतर्वेशित आहेत.",
+    partyHistoryCensus2011Only:
+      "2011 नंतर जनगणना नाही. {year} ची लोकसंख्या आणि धर्म जनगणना {from}–{to} च्या प्रवृत्तीवरून अंदाजित आहेत.",
+    partyHistoryDistrictCensusNote:
+      "{year} चा धर्म या जिल्ह्याच्या जनगणना 2011 C-01 संख्या महाराष्ट्र जनगणना बदलावरून ({from}–{to}) समायोजित. जागा या जिल्ह्याच्या {year} विधानसभेच्या आहेत.",
+    partyHistorySeatsTitle: "विधानसभा जागा",
+    partyHistoryReligionTitle: "धर्म",
+    partyHistoryTrendTitle: "वर्षांनुसार जागांचा कल",
+    partyHistoryTrendTitleForYear: "वर्ष {year} साठी जागांची संख्या",
+    partyHistoryTrendNote: "प्रत्येक ओळ एक पक्ष. उंच पट्टी = त्या वर्षी जास्त जागा. हायलाइट निवडलेले वर्ष आहे.",
+    partyHistoryAcUnavailable:
+      "{year} चे मतदारसंघ विजेते या डेटासेटमध्ये नाहीत. या जिल्ह्याच्या जागा पाहण्यासाठी 2024 निवडा.",
+    partyHistoryDistrictSeatsMissing: "{year} ची जिल्हानिहाय जागांची संख्या या डेटासेटमध्ये नाही.",
+    partyHistorySourceSeats:
+      "जागा: ECI 2024 मतदारसंघ; पूर्वीची वर्षे विकिपीडिया मतदारसंघ तक्त्यांवरून जिल्हानिहाय",
+    partyHistorySourceCensus:
+      "लोकसंख्या व धर्म: भारताची जनगणना 1961–2011 (C-01); निवडणूक वर्षे जनगणनां दरम्यान अंतर्वेशित",
+    partyHistoryPartySsut: "SS UBT",
+    partyHistoryPartyNcpsp: "NCP SP",
+    partyHistoryJourneyCta: "प्रवास",
+    partyHistoryJourneyTitle: "महाराष्ट्रातील भाजपचा प्रवास",
+    partyHistoryJourneyClose: "बंद करा",
+    partyHistoryJourneyPlay: "चालू करा",
+    partyHistoryJourneyPause: "थांबवा",
+    partyHistoryJourneyReplay: "पुन्हा चालवा",
+    partyHistoryJourneyPrev: "मागील",
+    partyHistoryJourneyNext: "पुढील",
+    partyHistoryJourneyProgress: "{n} / {total}",
+    partyHistoryJourneyMilestone: "टप्पा",
+    partyHistoryJourneySeats: "भाजप: {n} जागा",
+    partyHistoryAiSections: {
+      history: "इतिहास",
+      current: "सद्यस्थिती",
+      future: "भविष्यातील सुधारणा",
+    },
+    topicsStand: [
+      { topic: "आरक्षण", stand: "संविधानात्मक चौकटीत सकारात्मक कारवाई." },
+      { topic: "शेतकरी व एमएसपी", stand: "खरेदी व पायाभूत सोयींद्वारे स्थिर उत्पन्न." },
+      { topic: "आर्थिक विकास", stand: "गुंतवणूक, रोजगार, सुलभ व्यापार." },
+    ],
+    historyTimeline: [
+      { year: "१९५१", event: "भारतीय जन संघाची स्थापना." },
+      { year: "१९८०", event: "भाजपाची स्थापना." },
+      { year: "२०१४", event: "नरेंद्र मोदींच्या नेतृत्वाखाली बहुमत." },
+      { year: "२०२४", event: "विकसित भारतावर सातत्य." },
+    ],
+    oppositionLeaders: [
+      { name: "राहुल गांधी", topic: "विरोधी कव्हरेजमधील चर्चेचे विषय." },
+      { name: "उद्धव ठाकरे", topic: "राज्य युती व शहरी मुद्दे." },
+      { name: "शरद पवार", topic: "महाराष्ट्रातील युती स्थिती." },
+    ],
+    meetingBrief: "आगामी आढाव्यासाठी AI ब्रीफिंग (नमुना).",
+    meetingAgenda: ["राज्य विकास आढावा", "पायाभूत प्रकल्प स्थिती", "जनप्रतिक्रिया व मीडिया सूर"],
+    placeholderNote: "महानगर लेआउट नमुना — प्रोडक्शनमध्ये लाइव डेटा जोडा.",
+  },
+  feedWaiting: "सार्वजनिक बातमी फीड अद्ययावत होत आहे",
   feedFetchFail:
     "बातमी फीड मिळाली नाही. RSS प्रॉक्सीसाठी npm run dev (पोर्ट 5173) चालवा, मग फीड रीफ्रेश करा.",
   feedEmptyHint: "फिल्टरनुसार बातम्या नाहीत. रीफ्रेश करा किंवा भाषा बदला.",
@@ -1041,8 +1864,8 @@ export const viewMr: ViewCopy = {
   newsEmbedBlockedBody:
     "हा प्रकाशक एम्बेडला अनुमती देत नाही आणि डेस्कवर मिरर होऊ शकला नाही. रीडर विंडो किंवा मूळ साइट उघडा.",
   heroBadge: "भाजप",
-  introWelcome: "भाजपा डिजिटल इंटेलिजन्स सेलमध्ये आपले स्वागत आहे",
-  heroTitleLead: "डिजिटल इंटेलिजन्स सेल",
+  introWelcome: "दृष्टीकोण-AI मध्ये आपले स्वागत आहे",
+  heroTitleLead: "दृष्टीकोण-AI",
   heroTitleAccent: "त्याच दिवशीच्या",
   heroTitleTail: "सार्वजनिक पुराव्यासाठी.",
   heroCtaPrimary: "सकाळचा आढावा उघडा",
@@ -1127,8 +1950,8 @@ export const viewMr: ViewCopy = {
   adminDigestPending: "सकाळचा आढावा अद्याप पाठवलेला नाही",
   adminAlertNone: "क्रॉसिंग सूचना नाही",
   guideTitle: "या कक्षावर आढावा कसा द्यावा",
-  developingTitle: "या आवृत्तीत नाही",
-  developingBody: "कार्यासाठी आढावा, कल किंवा बातमीचा सूर वापरा.",
+  developingTitle: "विकासाधीन",
+  developingBody: "",
   geo: "भूभाग",
   topic: "विषय",
   event: "घटना",

@@ -1,0 +1,54 @@
+{
+  "source": {
+    "seats": "ECI Maharashtra Vidhan Sabha results, 1962–2024 (Wikipedia: Elections in Maharashtra / Maharashtra Legislative Assembly)",
+    "census": "Census of India 1961–2011, Maharashtra C-01 religion; election-year figures interpolated between adjacent censuses"
+  },
+  "census": [
+    {
+      "year": 1961,
+      "population": 39553718,
+      "religionPct": [82.24, 7.67, 7.05, 1.23, 1.42, 0.15, 0.24]
+    },
+    {
+      "year": 1971,
+      "population": 50412235,
+      "religionPct": [81.94, 8.4, 6.47, 1.4, 1.42, 0.2, 0.17]
+    },
+    {
+      "year": 1981,
+      "population": 62784171,
+      "religionPct": [81.4, 9.25, 6.28, 1.5, 1.27, 0.17, 0.13]
+    },
+    {
+      "year": 1991,
+      "population": 78937187,
+      "religionPct": [81.12, 9.66, 6.38, 1.22, 1.13, 0.2, 0.29]
+    },
+    {
+      "year": 2001,
+      "population": 96878627,
+      "religionPct": [80.37, 10.6, 6.03, 1.34, 1.09, 0.22, 0.35]
+    },
+    {
+      "year": 2011,
+      "population": 112374333,
+      "religionPct": [79.83, 11.54, 5.81, 1.25, 0.96, 0.2, 0.41]
+    }
+  ],
+  "elections": [
+    { "year": 1962, "total": 264, "bjp": 0, "shs": 0, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 215, "other": 49, "censusYear": 1961 },
+    { "year": 1967, "total": 270, "bjp": 0, "shs": 0, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 203, "other": 67, "censusYear": 1961 },
+    { "year": 1972, "total": 270, "bjp": 0, "shs": 1, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 222, "other": 47, "censusYear": 1971 },
+    { "year": 1978, "total": 288, "bjp": 0, "shs": 0, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 69, "other": 219, "censusYear": 1971 },
+    { "year": 1980, "total": 288, "bjp": 14, "shs": 0, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 186, "other": 88, "censusYear": 1981 },
+    { "year": 1985, "total": 288, "bjp": 16, "shs": 0, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 161, "other": 111, "censusYear": 1981 },
+    { "year": 1990, "total": 288, "bjp": 42, "shs": 52, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 141, "other": 53, "censusYear": 1991 },
+    { "year": 1995, "total": 288, "bjp": 65, "shs": 73, "ssut": 0, "ncp": 0, "ncpsp": 0, "inc": 80, "other": 70, "censusYear": 1991 },
+    { "year": 1999, "total": 288, "bjp": 56, "shs": 69, "ssut": 0, "ncp": 58, "ncpsp": 0, "inc": 75, "other": 30, "censusYear": 1991 },
+    { "year": 2004, "total": 288, "bjp": 54, "shs": 62, "ssut": 0, "ncp": 71, "ncpsp": 0, "inc": 69, "other": 32, "censusYear": 2001 },
+    { "year": 2009, "total": 288, "bjp": 46, "shs": 44, "ssut": 0, "ncp": 62, "ncpsp": 0, "inc": 82, "other": 54, "censusYear": 2001 },
+    { "year": 2014, "total": 288, "bjp": 122, "shs": 63, "ssut": 0, "ncp": 41, "ncpsp": 0, "inc": 42, "other": 20, "censusYear": 2011 },
+    { "year": 2019, "total": 288, "bjp": 105, "shs": 56, "ssut": 0, "ncp": 54, "ncpsp": 0, "inc": 44, "other": 29, "censusYear": 2011 },
+    { "year": 2024, "total": 288, "bjp": 132, "shs": 57, "ssut": 20, "ncp": 41, "ncpsp": 10, "inc": 16, "other": 12, "censusYear": 2011 }
+  ]
+}

@@ -272,7 +272,7 @@ export function answerDeskQuestion(ctx: DeskAssistantContext, rawQuestion: strin
     if (matter) {
       return {
         text: tpl(v.assistantAnswerLive, { matter }),
-        action: { type: "go", page: 2 },
+        action: { type: "go", page: 6 },
       };
     }
   }
@@ -288,7 +288,7 @@ export function answerDeskQuestion(ctx: DeskAssistantContext, rawQuestion: strin
     });
     return {
       text,
-      action: { type: "go", page: 2 },
+      action: { type: "go", page: 1 },
     };
   }
 
@@ -348,7 +348,7 @@ export async function enhanceAnswerWithLlm(
   const matters = liveMattersBlock(ctx);
 
   const system = [
-    "You are the BJP Digital Intelligence Cell assistant.",
+    "You are the Drishtikon-AI (दृष्टीकोण-AI) assistant.",
     "Use only the provided public news headlines and local draft answer.",
     "Do not invent voter surveys, election predictions, or publisher URLs.",
     "If a headline has a URL, you may name it as the original page.",

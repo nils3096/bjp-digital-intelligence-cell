@@ -4,18 +4,6 @@
     { "id": "reg-mmr", "name": "Mumbai Metropolitan", "type": "region", "parentId": "in-mh" },
     { "id": "reg-vid", "name": "Vidarbha", "type": "region", "parentId": "in-mh" },
     {
-      "id": "asm-101",
-      "name": "Assembly constituency (placeholder 1)",
-      "type": "assembly",
-      "parentId": "mh-mumbai-city"
-    },
-    {
-      "id": "asm-102",
-      "name": "Assembly constituency (placeholder 2)",
-      "type": "assembly",
-      "parentId": "mh-pune"
-    },
-    {
       "id": "mun-mumbai",
       "name": "Mumbai Municipal Corporation",
       "type": "municipality",
